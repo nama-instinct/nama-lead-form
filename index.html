@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Lead — one page</title>
+<meta name="description" content="A one-page lead form for travel agencies, with the record NAMA would receive shown live beside it.">
+<style>
+  :root{
+    --ink:#1a2230; --muted:#5c6875; --faint:#8a94a1; --line:#dfe3e8; --line-soft:#eceff3;
+    --bg:#f3f5f7; --card:#ffffff; --green:#0b7a54; --green-soft:#e6f4ee; --green-line:#b9dfcd;
+    --amber:#8a5306; --amber-soft:#fdf4e4; --amber-line:#efd9ad;
+    --red:#a5301c; --red-soft:#fdeeeb; --red-line:#f2c9c0;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1340px;margin:0 auto;padding:26px 22px 70px}
+
+  /* header */
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .mark{width:26px;height:26px;border-radius:7px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;letter-spacing:.02em}
+  .brand span{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+  h1{font-size:26px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:14px;max-width:640px;margin:0}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:4px}
+  .badge{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);white-space:nowrap}
+  .badge b{color:var(--ink);font-weight:600}
+
+  /* layout */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:22px;align-items:start}
+  @media (max-width:1060px){ .grid{grid-template-columns:1fr} .panel{position:static !important} }
+
+  /* blocks */
+  .block{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px 16px;margin-bottom:13px}
+  .block-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+  .num{width:22px;height:22px;border-radius:6px;background:var(--green-soft);color:var(--green);border:1px solid var(--green-line);
+       font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .block-head h2{font-size:15px;margin:0;font-weight:650;letter-spacing:-.005em}
+  .block-head .hint{margin-left:auto;font-size:12px;color:var(--faint);text-align:right}
+
+  .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+  .row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .row.one{grid-template-columns:1fr}
+  .row:last-child{margin-bottom:0}
+  @media (max-width:640px){ .row,.row.three{grid-template-columns:1fr} }
+
+  .field{min-width:0}
+  .field > label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px}
+  .field .req{color:var(--red);margin-left:2px}
+  .new{display:inline-block;margin-left:5px;font-size:10px;font-weight:700;color:var(--green);background:var(--green-soft);
+       border:1px solid var(--green-line);border-radius:4px;padding:0 4px;line-height:15px;vertical-align:1px}
+  input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select{
+    width:100%;height:38px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);
+    font:inherit;font-size:14px;padding:0 10px;outline:none;appearance:none;
+  }
+  select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%235c6875' stroke-width='1.5' stroke-linecap='round'/></svg>");
+         background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+  input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(11,122,84,.12)}
+  input::placeholder{color:#a8b1bc}
+  .fhint{font-size:11.5px;color:var(--faint);margin-top:5px}
+  .fhint.warn{color:var(--amber)}
+  .fhint.ok{color:var(--green)}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{height:32px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--ink);
+        font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+  .chip:hover{border-color:#c3cad3}
+  .chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+  .chip.small{height:28px;font-size:12.5px;padding:0 10px}
+  .chip.ghost{background:var(--green-soft);border-color:var(--green-line);color:var(--green);font-weight:600}
+
+  /* city rows */
+  .cities{margin-top:10px}
+  .city{display:grid;grid-template-columns:1fr 116px 30px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line-soft)}
+  .city:first-child{border-top:none}
+  .city .cname{font-size:13.5px;font-weight:600}
+  .city .cmeta{font-size:11.5px;color:var(--faint);font-weight:400}
+  .stepper{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;height:32px}
+  .stepper button{width:30px;height:30px;border:0;background:#fff;cursor:pointer;font-size:15px;color:var(--muted);line-height:1}
+  .stepper button:hover{background:var(--green-soft);color:var(--green)}
+  .stepper .n{flex:1;text-align:center;font-size:13px;font-weight:600}
+  .x{width:30px;height:30px;border:0;background:transparent;color:var(--faint);cursor:pointer;font-size:16px;border-radius:6px}
+  .x:hover{background:var(--red-soft);color:var(--red)}
+  .empty{font-size:12.5px;color:var(--faint);padding:8px 0 2px}
+
+  /* panel */
+  .panel{position:sticky;top:18px;background:#0f1720;border-radius:14px;color:#dbe4ee;overflow:hidden;border:1px solid #0b1118}
+  .panel-head{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #1e2a36}
+  .dot{width:7px;height:7px;border-radius:50%;background:#37d399;box-shadow:0 0 0 3px rgba(55,211,153,.16)}
+  .panel-head h2{font-size:13.5px;margin:0;font-weight:650;letter-spacing:.01em;color:#fff}
+  .panel-head .p-sub{font-size:11.5px;color:#7d8c9c;margin-left:auto}
+  .meter{padding:12px 16px;border-bottom:1px solid #1e2a36}
+  .meter-top{display:flex;justify-content:space-between;font-size:11.5px;color:#8b9aa9;margin-bottom:7px}
+  .meter-top b{color:#e8eef5;font-weight:600}
+  .bar{height:5px;border-radius:99px;background:#1d2833;overflow:hidden}
+  .bar > i{display:block;height:100%;background:#37d399;border-radius:99px;transition:width .25s ease}
+  .json-wrap{padding:12px 6px 6px 16px;max-height:318px;overflow:auto}
+  pre{margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.55;color:#c8d5e2;white-space:pre;tab-size:2}
+  .k{color:#7fb3ff}
+  .s{color:#8fe0b0}
+  .n{color:#f0b775}
+  .null{color:#5d6b7a}
+  .punc{color:#5d6b7a}
+  .panel-foot{border-top:1px solid #1e2a36;padding:12px 16px;display:flex;align-items:center;gap:12px}
+  .panel-foot .note{font-size:11.5px;color:#7d8c9c;line-height:1.35}
+  .copy{margin-left:auto;height:34px;padding:0 14px;border-radius:8px;border:1px solid #2b3946;background:#1a2531;color:#e8eef5;
+        font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+  .copy:hover{background:#22303e;border-color:#3a4b5c}
+  .copy.done{background:#12352a;border-color:#1d5c46;color:#8fe0b0}
+
+  .flags{padding:0 16px 12px}
+  .flag{border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.4;margin-top:8px}
+  .flag b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;font-weight:700}
+  .flag.dup{background:#3a1d18;border:1px solid #5e2c23;color:#f3c4b8}
+  .flag.dup b{color:#f0a08e}
+  .flag.miss{background:#1c2530;border:1px solid #2b3946;color:#a8b6c4}
+  .flag.miss b{color:#8b9aa9}
+  .flag.good{background:#122d25;border:1px solid #1d5c46;color:#a7e3c7}
+  .flag.good b{color:#5fd3a5}
+
+  /* footer actions */
+  .actions{display:flex;align-items:center;gap:12px;margin-top:6px}
+  .primary{height:42px;padding:0 20px;border-radius:9px;border:1px solid var(--green);background:var(--green);color:#fff;
+           font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+  .primary:hover{background:#0a6c4a}
+  .status{font-size:12.5px;color:var(--muted)}
+  .status.ok{color:var(--green)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--faint);margin:0 0 14px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .legend .sw{width:10px;height:10px;border-radius:3px;background:var(--green-soft);border:1px solid var(--green-line)}
+  .foot{margin-top:18px;font-size:12px;color:var(--faint);line-height:1.5}
+  [hidden]{display:none !important}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="brand"><div class="mark">N</div><span>NAMA</span></div>
+      <h1>Add Lead — one page</h1>
+      <p class="sub">Everything the desk needs before the first call, on one screen. Nothing is sent anywhere; the record NAMA would store is built live beside the form.</p>
+    </div>
+    <div class="badges">
+      <div class="badge">Prototype · <b>not connected to NAMA</b></div>
+      <div class="badge">No login · <b>no backend</b></div>
+    </div>
+  </header>
+
+  <div class="legend">
+    <span><span class="sw"></span> marked <span class="new">+</span> is a field Add Lead does not have today</span>
+    <span>Only the starred fields are required</span>
+  </div>
+
+  <div class="grid">
+
+    <!-- ============ FORM ============ -->
+    <main>
+
+      <!-- 1 -->
+      <section class="block">
+        <div class="block-head"><div class="num">1</div><h2>Who is enquiring</h2><div class="hint">Customer, not the trip yet</div></div>
+
+        <div class="row">
+          <div class="field">
+            <label>Lead type</label>
+            <div class="chips" id="typeChips"></div>
+          </div>
+          <div class="field">
+            <label>Travel style</label>
+            <div class="chips" id="styleChips"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field" id="nameField">
+            <label for="name">Customer name <span class="req">*</span></label>
+            <input id="name" type="text" placeholder="e.g. Priya Menon" autocomplete="off">
+          </div>
+          <div class="field" id="companyField" hidden>
+            <label for="company">Company / agency</label>
+            <input id="company" type="text" placeholder="e.g. Bright Travels, Bengaluru" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="phone">Mobile <span class="req">*</span></label>
+            <input id="phone" type="tel" placeholder="+91 98450 12345 or +971 50 123 4567" autocomplete="off">
+            <div class="fhint" id="phoneHint">Any country, landline or mobile</div>
+          </div>
+          <div class="field">
+            <label for="whatsapp">WhatsApp, if different <span class="new">+</span></label>
+            <input id="whatsapp" type="tel" placeholder="Leave blank if the same" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="name@example.com" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="city">Customer city</label>
+            <input id="city" type="text" placeholder="e.g. Kochi" autocomplete="off">
+          </div>
+        </div>
+
+        <div id="dupeSlot"></div>
+      </section>
+
+      <!-- 2 -->
+      <section class="block">
+        <div class="block-head"><div class="num">2</div><h2>What the trip is</h2><div class="hint">Dates, or just the month</div></div>
+
+        <div class="row three">
+          <div class="field">
+            <label for="country">Destination</label>
+            <select id="country"><option value="">Select a country</option></select>
+          </div>
+          <div class="field">
+            <label for="departure">Departure city</label>
+            <input id="departure" type="text" placeholder="e.g. Mumbai" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="queryType">Query type</label>
+            <select id="queryType"></select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:10px">
+          <label>When <span class="new">+</span></label>
+          <div class="chips" id="dateModeChips"></div>
+        </div>
+
+        <div class="row three" id="exactDates">
+          <div class="field">
+            <label for="start">Start date</label>
+            <input id="start" type="date">
+          </div>
+          <div class="field">
+            <label for="end">End date</label>
+            <input id="end" type="date">
+          </div>
+          <div class="field">
+            <label>Trip length</label>
+            <input id="nightsOut" type="text" value="—" readonly tabindex="-1" style="background:#f7f9fa;color:var(--muted)">
+          </div>
+        </div>
+
+        <div class="row" id="monthDates" hidden>
+          <div class="field">
+            <label for="month">Month</label>
+            <select id="month"><option value="">Select a month</option></select>
+            <div class="fhint">Most customers know the month before they know the dates</div>
+          </div>
+          <div class="field">
+            <label for="monthNights">Approximate nights</label>
+            <input id="monthNights" type="number" min="1" max="60" placeholder="e.g. 6">
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <label style="display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:6px">Cities, in order</label>
+          <div class="chips" id="cityChips"></div>
+          <div class="cities" id="cityRows"></div>
+          <div class="fhint" id="cityTotal"></div>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="block">
+        <div class="block-head"><div class="num">3</div><h2>Who is travelling</h2><div class="hint">Party, ages, money</div></div>
+
+        <div class="row three">
+          <div class="field">
+            <label for="adults">Adults <span class="req">*</span></label>
+            <input id="adults" type="number" min="0" max="500" value="2">
+            <div class="fhint">No cap of 50 — a 120-person group fits</div>
+          </div>
+          <div class="field">
+            <label for="kids">Children</label>
+            <input id="kids" type="number" min="0" max="12" value="0">
+          </div>
+          <div class="field">
+            <label for="infants">Infants <span class="new">+</span></label>
+            <input id="infants" type="number" min="0" max="6" value="0">
+            <div class="fhint">Under 2 — airlines price them differently</div>
+          </div>
+        </div>
+
+        <div class="row one" id="kidAgesRow" hidden>
+          <div class="field">
+            <label>Age of each child</label>
+            <div class="chips" id="kidAges"></div>
+          </div>
+        </div>
+
+        <div class="row three">
+          <div class="field">
+            <label for="budgetPP">Budget per person</label>
+            <input id="budgetPP" type="number" min="0" placeholder="e.g. 45000">
+          </div>
+          <div class="field">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option>INR</option><option>USD</option><option>EUR</option><option>AED</option><option>GBP</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="budgetTotal">Total budget, if they said it <span class="new">+</span></label>
+            <input id="budgetTotal" type="number" min="0" placeholder="Optional">
+          </div>
+        </div>
+
+        <div class="row three">
+          <div class="field">
+            <label for="dietary">Dietary <span class="new">+</span></label>
+            <select id="dietary">
+              <option value="">Not stated</option>
+              <option>Vegetarian</option><option>Jain</option><option>Vegan</option>
+              <option>Halal</option><option>Gluten free</option><option>No restriction</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="medical">Medical notes <span class="new">+</span></label>
+            <input id="medical" type="text" placeholder="e.g. wheelchair at airports" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="access">Accessibility <span class="new">+</span></label>
+            <input id="access" type="text" placeholder="e.g. step-free rooms" autocomplete="off">
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="block">
+        <div class="block-head"><div class="num">4</div><h2>How they get there, and what they need</h2><div class="hint">The two lines that move a quote</div></div>
+
+        <div class="row three">
+          <div class="field">
+            <label for="transport">Transport to destination <span class="new">+</span></label>
+            <select id="transport">
+              <option>Not decided</option><option>Flights</option><option>Train</option>
+              <option>Bus</option><option>Cruise</option><option>Self-arranged</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="guide">Guide <span class="new">+</span></label>
+            <select id="guide">
+              <option>Not included</option><option>Half day</option><option>Full day</option>
+            </select>
+            <div class="fhint">In Europe the guide costs more than the activity</div>
+          </div>
+          <div class="field">
+            <label for="hotel">Hotel category</label>
+            <select id="hotel">
+              <option>Any</option><option>3 star</option><option>4 star</option><option>5 star</option><option>Boutique / villa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" id="flightRow" hidden>
+          <div class="field">
+            <label for="airline">Airline and flight number</label>
+            <input id="airline" type="text" placeholder="e.g. EK 505" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="pnr">PNR, if tickets are already held</label>
+            <input id="pnr" type="text" placeholder="e.g. 8XK2LP" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="meal">Meal plan</label>
+            <select id="meal">
+              <option>Any</option><option>Room only</option><option>Breakfast only (CP)</option>
+              <option>Half board (MAP)</option><option>Full board (AP)</option><option>All inclusive</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="note">Enquiry note, in their words</label>
+            <input id="note" type="text" placeholder="Paste what the customer said" autocomplete="off">
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="block">
+        <div class="block-head"><div class="num">5</div><h2>Where it came from</h2><div class="hint">So a referral is credited to someone</div></div>
+
+        <div class="field" style="margin-bottom:12px">
+          <label>Source <span class="req">*</span></label>
+          <div class="chips" id="sourceChips"></div>
+        </div>
+
+        <div class="row">
+          <div class="field" id="partnerField">
+            <label for="partner">Referrer or partner name <span class="new">+</span></label>
+            <input id="partner" type="text" placeholder="e.g. DSA, agent, existing customer" autocomplete="off">
+            <div class="fhint" id="partnerHint">Fill this and the referral is credited, not lost as “direct”</div>
+          </div>
+          <div class="field">
+            <label>Priority</label>
+            <div class="chips" id="priorityChips"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section class="block">
+        <div class="block-head"><div class="num">6</div><h2>Who gets it</h2><div class="hint">Hand over at creation, with a follow-up</div></div>
+
+        <div class="row three">
+          <div class="field">
+            <label for="owner">Assign to <span class="new">+</span></label>
+            <select id="owner"><option value="">Keep it with me</option></select>
+            <div class="fhint" id="ownerHint">Load shown from open leads</div>
+          </div>
+          <div class="field">
+            <label for="followUp">Follow up by <span class="new">+</span></label>
+            <input id="followUp" type="date">
+          </div>
+          <div class="field">
+            <label for="followAction">Follow-up action <span class="new">+</span></label>
+            <select id="followAction">
+              <option>Call the customer</option><option>Send quotation</option>
+              <option>Collect documents</option><option>Payment follow-up</option><option>Check back with the supplier</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row one" id="messageRow" hidden>
+          <div class="field">
+            <label for="message">Message to the person <span class="new">+</span></label>
+            <input id="message" type="text" placeholder="One line, so they know what to do first" autocomplete="off">
+          </div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button class="primary" type="button" id="saveBtn">Save lead</button>
+        <span class="status" id="status">Nothing typed yet</span>
+      </div>
+
+      <p class="foot">
+        Prototype built for Amol and Vikas, 9 December 2026. It runs as one static page with no backend, no login and no connection to NAMA.
+        Saved entries stay in this browser only. The comparison against today's Add Lead is the nine-page note that came with this link.
+      </p>
+    </main>
+
+    <!-- ============ PANEL ============ -->
+    <aside class="panel" aria-label="What NAMA receives">
+      <div class="panel-head">
+        <span class="dot"></span>
+        <h2>What NAMA receives</h2>
+        <span class="p-sub">live</span>
+      </div>
+
+      <div class="meter">
+        <div class="meter-top"><span>Desk-ready</span><span><b id="meterN">0</b> of 18 fields</span></div>
+        <div class="bar"><i id="meterBar" style="width:0%"></i></div>
+      </div>
+
+      <div class="flags" id="flags"></div>
+
+      <div class="json-wrap"><pre id="json"></pre></div>
+
+      <div class="panel-foot">
+        <div class="note">One structured record, ready for Add Lead. Nothing is sent.</div>
+        <button class="copy" type="button" id="copyBtn">Copy record</button>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- reference data (demo) ---------- */
+  var COUNTRIES = {
+    "Greece": ["Athens","Mykonos","Santorini","Crete","Rhodes","Naxos"],
+    "Italy": ["Rome","Florence","Venice","Amalfi Coast","Milan","Sicily"],
+    "Spain": ["Madrid","Barcelona","Seville","Valencia","Granada"],
+    "France": ["Paris","Nice","Lyon","Provence","Bordeaux"],
+    "Switzerland": ["Zurich","Lucerne","Interlaken","Zermatt","Geneva"],
+    "Germany": ["Berlin","Munich","Frankfurt","Bavaria"],
+    "Czechia": ["Prague","Cesky Krumlov","Brno"],
+    "Turkey": ["Istanbul","Cappadocia","Antalya","Pamukkale"],
+    "UAE": ["Dubai","Abu Dhabi","Ras Al Khaimah"],
+    "Thailand": ["Bangkok","Phuket","Krabi","Pattaya","Chiang Mai"],
+    "Indonesia": ["Bali","Ubud","Seminyak","Nusa Dua","Lombok"],
+    "Maldives": ["Male","Maafushi","Resort island"],
+    "Sri Lanka": ["Colombo","Kandy","Galle","Nuwara Eliya"],
+    "Nepal": ["Kathmandu","Pokhara","Chitwan","Nagarkot"],
+    "Bhutan": ["Thimphu","Paro","Punakha","Phobjikha"],
+    "Vietnam": ["Hanoi","Ha Long Bay","Hoi An","Ho Chi Minh City","Da Nang"],
+    "Japan": ["Tokyo","Kyoto","Osaka","Hakone","Hiroshima"],
+    "Egypt": ["Cairo","Luxor","Aswan","Sharm El Sheikh"],
+    "Georgia": ["Tbilisi","Kazbegi","Batumi","Kakheti"],
+    "India": ["Kerala","Goa","Rajasthan","Kashmir","Ladakh","Andaman"],
+    "Kenya": ["Nairobi","Masai Mara","Diani"],
+    "Singapore": ["Singapore"],
+    "Malaysia": ["Kuala Lumpur","Langkawi","Penang"],
+    "United Kingdom": ["London","Edinburgh","Manchester","Bath"]
+  };
+
+  var TEAM = [
+    { name: "Naresh", open: 14, where: "Afghanistan, Central Asia" },
+    { name: "Simran", open: 6,  where: "Europe, honeymoons" },
+    { name: "Ravi", open: 9,   where: "MICE, corporate" },
+    { name: "Alina", open: 3,  where: "India, Sri Lanka" }
+  ];
+
+  /* existing leads, so the duplicate check has something to check against */
+  var EXISTING = [
+    { name: "Priya Menon", phone: "919845012345", email: "priya.menon@gmail.com", trip: "Kerala, 4 nights", owner: "Naresh", when: "3 Dec" },
+    { name: "Arjun Rao",   phone: "919886044521", email: "arjun.rao@outlook.com", trip: "Bali honeymoon", owner: "Simran", when: "28 Nov" },
+    { name: "Meera Iyer",  phone: "919900077120", email: "meera@brighttravels.in", trip: "Greece, 8 nights", owner: "Ravi", when: "1 Dec" }
+  ];
+
+  var SOURCES = ["Incoming call","Outgoing call","Email","WhatsApp","Website","Social media","Referral","Walk-in","Direct","Portal"];
+  var QUERY_TYPES = ["Package","Flight","Hotel","Visa","Transfer","Activity","Insurance","Forex","Other"];
+  var STYLES = ["Leisure","Honeymoon","Family","Adventure","Business","Wellness"];
+
+  /* ---------- state ---------- */
+  var S = {
+    type: "B2C", style: "Leisure", queryType: "Package",
+    name: "", company: "", phone: "", whatsapp: "", email: "", city: "",
+    country: "", departure: "", cities: [],
+    dateMode: "exact", start: "", end: "", month: "", monthNights: "",
+    adults: 2, kids: 0, kidAges: [], infants: 0,
+    budgetPP: "", currency: "INR", budgetTotal: "",
+    dietary: "", medical: "", access: "",
+    transport: "Not decided", guide: "Not included", hotel: "Any", meal: "Any",
+    airline: "", pnr: "", note: "",
+    source: "", partner: "", priority: "",
+    owner: "", followUp: "", followAction: "Call the customer", message: ""
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  function el(tag, cls, text){ var n = document.createElement(tag); if(cls) n.className = cls; if(text != null) n.textContent = text; return n; }
+
+  /* ---------- chips ---------- */
+  function chipRow(host, options, isOn, onPick, cls){
+    host.innerHTML = "";
+    options.forEach(function(opt){
+      var b = el("button", "chip" + (cls ? " " + cls : ""), opt);
+      b.type = "button";
+      b.setAttribute("aria-pressed", isOn(opt) ? "true" : "false");
+      b.addEventListener("click", function(){ onPick(opt); render(); });
+      host.appendChild(b);
+    });
+  }
+
+  /* ---------- selects ---------- */
+  function fillSelect(sel, options, placeholder){
+    sel.innerHTML = "";
+    if(placeholder){ var o = el("option", null, placeholder); o.value = ""; sel.appendChild(o); }
+    options.forEach(function(v){ var o = el("option", null, v); o.value = v; sel.appendChild(o); });
+  }
+
+  function monthsAhead(n){
+    var out = [], d = new Date();
+    d.setDate(1);
+    for(var i = 0; i < n; i++){
+      var y = d.getFullYear(), m = d.getMonth();
+      out.push({ value: y + "-" + String(m + 1).padStart(2, "0"), label: d.toLocaleString("en-GB", { month: "long", year: "numeric" }) });
+      d.setMonth(m + 1);
+    }
+    return out;
+  }
+
+  /* ---------- helpers ---------- */
+  function digits(v){ return (v || "").replace(/\D/g, ""); }
+  function nightsBetween(a, b){
+    if(!a || !b) return null;
+    var d = Math.round((new Date(b + "T00:00:00Z") - new Date(a + "T00:00:00Z")) / 86400000);
+    return d >= 0 ? d : null;
+  }
+  function tripNights(){
+    if(S.dateMode === "exact") return nightsBetween(S.start, S.end);
+    var n = parseInt(S.monthNights, 10);
+    return isNaN(n) ? null : n;
+  }
+  function monthLabel(){
+    if(!S.month) return null;
+    var p = S.month.split("-");
+    var d = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, 1));
+    return d.toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  }
+  function num(v){ var n = parseFloat(v); return isNaN(n) ? null : n; }
+
+  /* ---------- duplicate check ---------- */
+  function duplicates(){
+    var p = digits(S.phone), e = (S.email || "").trim().toLowerCase();
+    if(p.length < 7 && !e) return [];
+    var out = [];
+    EXISTING.forEach(function(x){
+      var hitPhone = p.length >= 7 && (x.phone.indexOf(p.slice(-10)) >= 0 || p.indexOf(x.phone.slice(-10)) >= 0);
+      var hitEmail = e.length > 3 && x.email.toLowerCase() === e;
+      if(hitPhone || hitEmail) out.push(x);
+    });
+    return out;
+  }
+
+  /* ---------- record ---------- */
+  function record(){
+    var dups = duplicates();
+    return {
+      lead: {
+        type: S.type,
+        travel_style: S.style,
+        query_type: S.queryType,
+        customer: {
+          name: S.name || null,
+          company: S.company || null,
+          phone: S.phone || null,
+          whatsapp: S.whatsapp || null,
+          email: S.email || null,
+          city: S.city || null
+        },
+        source: {
+          channel: S.source || null,
+          partner: S.partner || null
+        },
+        trip: {
+          departure_city: S.departure || null,
+          country: S.country || null,
+          cities: S.cities.map(function(c){ return { city: c.name, nights: c.nights }; }),
+          dates: S.dateMode === "exact"
+            ? { mode: "exact", start: S.start || null, end: S.end || null, nights: nightsBetween(S.start, S.end) }
+            : { mode: "month", month: S.month || null, month_label: monthLabel(), nights: num(S.monthNights) },
+          transport: S.transport,
+          guide: S.guide,
+          hotel_category: S.hotel,
+          meal_plan: S.meal,
+          flight: S.transport === "Flights" ? { airline: S.airline || null, pnr: S.pnr || null } : null
+        },
+        party: {
+          adults: num(S.adults),
+          children: S.kidAges.map(function(a){ return { age: a }; }),
+          infants: num(S.infants)
+        },
+        budget: {
+          per_person: num(S.budgetPP),
+          currency: S.currency,
+          total: num(S.budgetTotal)
+        },
+        needs: {
+          dietary: S.dietary || null,
+          medical: S.medical || null,
+          accessibility: S.access || null
+        },
+        handover: {
+          owner: S.owner || null,
+          owner_open_leads: S.owner ? (TEAM.filter(function(t){ return t.name === S.owner; })[0] || {}).open : null,
+          priority: S.priority || null,
+          follow_up: S.followUp || null,
+          follow_action: S.followUp ? S.followAction : null,
+          message: S.message || null
+        },
+        duplicate_check: { checked: (digits(S.phone).length >= 7 || (S.email || "").length > 3), matches: dups.map(function(d){ return d.name; }) },
+        enquiry_note: S.note || null
+      }
+    };
+  }
+
+  /* ---------- completeness ---------- */
+  function filled(){
+    var checks = [
+      !!S.name, !!(S.phone || S.email), !!S.city,
+      !!S.country, S.cities.length > 0, (tripNights() !== null), !!S.departure, !!S.queryType,
+      num(S.adults) !== null && num(S.adults) > 0, !!S.budgetPP, !!S.dietary || !!S.medical || !!S.access,
+      S.transport !== "Not decided", S.guide !== "Not included", !!S.hotel && S.hotel !== "Any",
+      !!S.source, !!S.priority, !!S.owner, !!S.followUp
+    ];
+    return checks.filter(Boolean).length;
+  }
+
+  function missing(){
+    var m = [];
+    if(!S.name) m.push("customer name");
+    if(!S.phone && !S.email) m.push("a phone or an email");
+    if(!S.country) m.push("destination");
+    if(tripNights() === null) m.push("dates or a month");
+    if(!num(S.adults)) m.push("how many are travelling");
+    if(!S.budgetPP) m.push("budget per person");
+    if(!S.source) m.push("where it came from");
+    if(!S.owner) m.push("who owns it");
+    if(!S.followUp) m.push("a follow-up date");
+    return m;
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    /* chips */
+    chipRow($("typeChips"), ["B2C", "B2B"], function(v){ return S.type === v; }, function(v){ S.type = v; });
+    chipRow($("styleChips"), STYLES, function(v){ return S.style === v; }, function(v){ S.style = v; });
+    chipRow($("dateModeChips"), ["Exact dates", "Month only"], function(v){ return (v === "Exact dates") === (S.dateMode === "exact"); }, function(v){ S.dateMode = (v === "Exact dates") ? "exact" : "month"; });
+    chipRow($("sourceChips"), SOURCES, function(v){ return S.source === v; }, function(v){ S.source = (S.source === v) ? "" : v; });
+    chipRow($("priorityChips"), ["Hot", "Warm", "Cold"], function(v){ return S.priority === v; }, function(v){ S.priority = (S.priority === v) ? "" : v; });
+
+    /* conditional fields */
+    $("companyField").hidden = S.type !== "B2B";
+    $("nameField").style.gridColumn = (S.type === "B2B") ? "" : "span 2";
+    $("exactDates").hidden = S.dateMode !== "exact";
+    $("monthDates").hidden = S.dateMode !== "month";
+    $("flightRow").hidden = S.transport !== "Flights";
+    $("messageRow").hidden = !S.owner;
+    $("partnerField").style.opacity = (S.source === "Referral" || S.source === "Portal" || S.source === "Social media") ? "1" : ".72";
+    $("partnerHint").textContent = (S.source === "Referral" || S.source === "Portal")
+      ? "This is the name that gets credited"
+      : "Fill this and the referral is credited, not lost as “direct”";
+
+    /* city chips for the chosen country */
+    var cities = COUNTRIES[S.country] || [];
+    var chipHost = $("cityChips");
+    chipHost.innerHTML = "";
+    if(!S.country){
+      chipHost.appendChild(el("div", "empty", "Pick a destination first"));
+    } else {
+      cities.forEach(function(c){
+        if(S.cities.some(function(x){ return x.name === c; })) return;
+        var b = el("button", "chip small ghost", "+ " + c);
+        b.type = "button";
+        b.addEventListener("click", function(){ S.cities.push({ name: c, nights: 2 }); render(); });
+        chipHost.appendChild(b);
+      });
+      if(S.cities.length && chipHost.children.length === 0) chipHost.appendChild(el("div", "empty", "All cities for this country added"));
+    }
+
+    /* city rows */
+    var rowsHost = $("cityRows");
+    rowsHost.innerHTML = "";
+    S.cities.forEach(function(c, i){
+      var row = el("div", "city");
+      var left = el("div");
+      left.appendChild(el("div", "cname", c.name));
+      left.appendChild(el("div", "cmeta", "City " + (i + 1)));
+      row.appendChild(left);
+
+      var st = el("div", "stepper");
+      var minus = el("button", null, "−"); minus.type = "button";
+      minus.addEventListener("click", function(){ c.nights = Math.max(1, c.nights - 1); render(); });
+      var n = el("span", "n", c.nights + "n");
+      var plus = el("button", null, "+"); plus.type = "button";
+      plus.addEventListener("click", function(){ c.nights = Math.min(30, c.nights + 1); render(); });
+      st.appendChild(minus); st.appendChild(n); st.appendChild(plus);
+      row.appendChild(st);
+
+      var x = el("button", "x", "×"); x.type = "button"; x.setAttribute("aria-label", "Remove " + c.name);
+      x.addEventListener("click", function(){ S.cities.splice(i, 1); render(); });
+      row.appendChild(x);
+      rowsHost.appendChild(row);
+    });
+
+    var used = S.cities.reduce(function(a, c){ return a + c.nights; }, 0);
+    var t = tripNights();
+    var ct = $("cityTotal");
+    if(!S.cities.length){ ct.textContent = ""; ct.className = "fhint"; }
+    else if(t === null){ ct.textContent = used + " nights across " + S.cities.length + (S.cities.length === 1 ? " city" : " cities"); ct.className = "fhint"; }
+    else if(used === t){ ct.textContent = used + " nights across " + S.cities.length + " cities · matches the trip"; ct.className = "fhint ok"; }
+    else { ct.textContent = used + " nights across " + S.cities.length + " cities · the trip is " + t + " nights, " + Math.abs(t - used) + " short"; ct.className = "fhint warn"; }
+
+    /* kid ages */
+    var k = Math.max(0, Math.min(12, parseInt(S.kids, 10) || 0));
+    while(S.kidAges.length < k) S.kidAges.push("");
+    S.kidAges.length = k;
+    $("kidAgesRow").hidden = k === 0;
+    var kh = $("kidAges");
+    kh.innerHTML = "";
+    S.kidAges.forEach(function(age, i){
+      var wrap = el("div", "field");
+      wrap.style.width = "88px";
+      var lab = el("label", null, "Child " + (i + 1));
+      var inp = document.createElement("input");
+      inp.type = "number"; inp.min = "0"; inp.max = "17"; inp.value = age; inp.placeholder = "age";
+      inp.style.height = "34px";
+      inp.addEventListener("input", function(){ S.kidAges[i] = inp.value; paintPanel(); });
+      wrap.appendChild(lab); wrap.appendChild(inp);
+      kh.appendChild(wrap);
+    });
+
+    /* nights readout */
+    var tn = tripNights();
+    $("nightsOut").value = (tn !== null) ? tn + " nights" : "—";
+
+    /* duplicate banner in the form */
+    var dupeSlot = $("dupeSlot");
+    dupeSlot.innerHTML = "";
+    var dups = duplicates();
+    if(dups.length){
+      var f = el("div", "flag dup");
+      f.innerHTML = "";
+      var b = el("b", null, "Already in your leads");
+      f.appendChild(b);
+      dups.forEach(function(d){
+        f.appendChild(el("div", null, d.name + " · " + d.trip + " · " + d.owner + " · " + d.when));
+      });
+      f.appendChild(el("div", null, "Same customer enquiring twice is how a lead book gets messy. Open the old lead or continue anyway."));
+      dupeSlot.appendChild(f);
+      dupeSlot.firstChild.style.color = "var(--red)";
+      dupeSlot.firstChild.style.background = "var(--red-soft)";
+      dupeSlot.firstChild.style.borderColor = "var(--red-line)";
+      dupeSlot.firstChild.style.marginTop = "12px";
+    }
+
+    paintPanel();
+    paintStatus();
+  }
+
+  function paintStatus(){
+    var n = filled();
+    if(!S.name && !S.phone && !S.email && !S.country){
+      $("status").textContent = "Nothing typed yet";
+      $("status").className = "status";
+    } else if(n >= 18){
+      $("status").textContent = "Desk-ready. Save it or copy the record.";
+      $("status").className = "status ok";
+    } else {
+      $("status").textContent = n + " of 18 desk fields filled · " + missing().length + " still open";
+      $("status").className = "status";
+    }
+  }
+
+  function paintPanel(){
+    var n = filled();
+    $("meterN").textContent = n;
+    $("meterBar").style.width = Math.round((n / 18) * 100) + "%";
+
+    var flags = $("flags");
+    flags.innerHTML = "";
+    var dups = duplicates();
+    if(dups.length){
+      var f = el("div", "flag dup");
+      f.appendChild(el("b", null, "Possible duplicate"));
+      f.appendChild(el("div", null, dups[0].name + " · " + dups[0].trip + " · " + dups[0].owner + ", " + dups[0].when));
+      flags.appendChild(f);
+    }
+    var m = missing();
+    if(m.length){
+      var g = el("div", "flag miss");
+      g.appendChild(el("b", null, "Still missing"));
+      g.appendChild(el("div", null, m.join(", ")));
+      flags.appendChild(g);
+    } else {
+      var ok = el("div", "flag good");
+      ok.appendChild(el("b", null, "Complete"));
+      ok.appendChild(el("div", null, "Every field the desk needs before a quote is here."));
+      flags.appendChild(ok);
+    }
+
+    $("json").innerHTML = highlight(JSON.stringify(record(), null, 2));
+  }
+
+  function highlight(str){
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/("(?:[^"\\]|\\.)*")(\s*:)?/g, function(m, quoted, colon){
+        if(colon) return '<span class="k">' + quoted + '</span><span class="punc">' + colon + '</span>';
+        return '<span class="s">' + quoted + '</span>';
+      })
+      .replace(/\b(null)\b/g, '<span class="null">null</span>')
+      .replace(/(:\s*)(-?\d+(?:\.\d+)?)/g, function(m, a, b){ return a + '<span class="n">' + b + '</span>'; });
+  }
+
+  /* ---------- wiring ---------- */
+  function bind(id, key, transform){
+    var node = $(id);
+    node.addEventListener("input", function(){
+      S[key] = transform ? transform(node.value) : node.value;
+      if(key === "kids" || key === "start" || key === "end") { render(); return; }
+      paintPanel(); paintStatus();
+    });
+    node.addEventListener("change", function(){
+      S[key] = transform ? transform(node.value) : node.value;
+      render();
+    });
+  }
+
+  ["name","company","phone","whatsapp","email","city","departure","budgetPP","budgetTotal",
+   "medical","access","airline","pnr","note","partner","followUp","monthNights","adults","infants","kids"].forEach(function(id){
+    bind(id, id);
+  });
+
+  ["country","queryType","currency","transport","guide","hotel","meal","owner","followAction","month","start","end","dietary"].forEach(function(id){
+    $(id).addEventListener("change", function(){
+      S[id] = $(id).value;
+      if(id === "country") S.cities = [];
+      if(id === "start" || id === "end"){ if(S.start && S.end && S.end < S.start) S.end = ""; }
+      render();
+    });
+  });
+
+  /* save + copy */
+  $("saveBtn").addEventListener("click", function(){
+    try{
+      localStorage.setItem("nama_lead_proto_v1", JSON.stringify(S));
+      var t = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      $("status").textContent = "Saved in this browser at " + t + ". Nothing was sent to NAMA.";
+      $("status").className = "status ok";
+    }catch(e){
+      $("status").textContent = "This browser blocked local saving. The record can still be copied.";
+      $("status").className = "status";
+    }
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    var text = JSON.stringify(record(), null, 2);
+    var btn = $("copyBtn");
+    function done(){
+      btn.textContent = "Copied";
+      btn.classList.add("done");
+      setTimeout(function(){ btn.textContent = "Copy record"; btn.classList.remove("done"); }, 1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.top = "-1000px";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ btn.textContent = "Select the record to copy"; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- init ---------- */
+  var csel = $("country");
+  fillSelect(csel, Object.keys(COUNTRIES), "Select a country");
+  fillSelect($("queryType"), QUERY_TYPES, null);
+  $("queryType").value = "Package";
+  fillSelect($("owner"), TEAM.map(function(t){ return t.name; }), "Keep it with me");
+
+  var msel = $("month");
+  msel.innerHTML = "";
+  var ph = el("option", null, "Select a month"); ph.value = ""; msel.appendChild(ph);
+  monthsAhead(24).forEach(function(m){ var o = el("option", null, m.label); o.value = m.value; msel.appendChild(o); });
+
+  /* restore a saved draft, if any */
+  try{
+    var saved = localStorage.getItem("nama_lead_proto_v1");
+    if(saved){
+      var parsed = JSON.parse(saved);
+      Object.keys(S).forEach(function(k){ if(parsed[k] !== undefined) S[k] = parsed[k]; });
+    }
+  }catch(e){}
+
+  /* push restored values into the inputs */
+  ["name","company","phone","whatsapp","email","city","departure","budgetPP","budgetTotal",
+   "medical","access","airline","pnr","note","partner","followUp","monthNights","adults","infants","kids",
+   "start","end","month","country","queryType","currency","transport","guide","hotel","meal","owner","followAction","dietary"]
+    .forEach(function(id){ if($(id) && S[id] !== undefined && S[id] !== null) $(id).value = S[id]; });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,1190 +1,693 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Add Lead — one page</title>
-<meta name="description" content="A one-page lead form for travel agencies, with the record NAMA would receive shown live beside it.">
-<style>
-  :root{
-    --ink:#1a2230; --muted:#5c6875; --faint:#8a94a1; --line:#dfe3e8; --line-soft:#eceff3;
-    --bg:#f3f5f7; --card:#ffffff; --green:#0b7a54; --green-soft:#e6f4ee; --green-line:#b9dfcd;
-    --amber:#8a5306; --amber-soft:#fdf4e4; --amber-line:#efd9ad;
-    --red:#a5301c; --red-soft:#fdeeeb; --red-line:#f2c9c0;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--ink);
-    font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:1200px;margin:0 auto;padding:22px 20px 60px}
-  body.panel-open .wrap{margin-right:404px;max-width:1200px}
-  .cols{columns:2;column-gap:13px}
-  .block{break-inside:avoid;page-break-inside:avoid}
-  @media (max-width:900px){.cols{columns:1}}
-  @media (max-width:1180px){body.panel-open .wrap{margin-right:auto}}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Add Lead — one page</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{
+  --ink:#1a2230; --muted:#5b6472; --label:#3a4350; --line:#d5dae1; --rule:#e3e7ec;
+  --green:#0b7a54; --green-dk:#075c3f; --green-soft:#e8f4ee; --green-tint:#eef7f2;
+  --red:#b13e0c; --grey-box:#f4f6f8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef1f4;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.45}
+.page{padding:28px 20px 80px;display:flex;justify-content:center}
+.card{width:100%;max-width:1040px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(20,30,50,.12);display:flex;flex-direction:column}
+.head{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 30px;border-bottom:1px solid var(--rule);gap:20px}
+.head h1{margin:0 0 3px;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.head .sub{font-size:13px;color:var(--muted)}
+.head .sub a{color:var(--green);text-decoration:none}
+.draft{font-size:13px;color:var(--muted);white-space:nowrap;padding-top:4px}
+.body{padding:20px 30px 24px;display:flex;flex-direction:column;gap:22px}
+section.sec{display:flex;flex-direction:column;gap:14px}
+section.sec + section.sec{border-top:1px solid var(--rule);padding-top:18px}
+.sec-head{display:flex;align-items:center;gap:10px}
+.sec-head .n{width:26px;height:26px;border-radius:13px;background:var(--green);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sec-head h2{margin:0;font-size:16px;font-weight:600}
+.sec-head .hint{font-weight:400;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;align-items:end}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid .span2{grid-column:span 2}
+@media (max-width:820px){ .grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){ .grid,.grid.two,.grid.three{grid-template-columns:1fr} .grid .span2{grid-column:span 1} }
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--label);min-width:0}
+label.f > span{display:block}
+label.f .req{color:var(--red)}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=time],select{
+  box-sizing:border-box;width:100%;height:36px;border:1px solid var(--line);border-radius:6px;padding:0 10px;font:inherit;font-size:15px;color:var(--ink);background:#fff;outline:none;appearance:none}
+select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%235b6472' stroke-width='1.5' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+input:focus,select:focus{outline:2px solid var(--green);outline-offset:1px}
+input[readonly]{background:var(--grey-box);color:var(--muted)}
+input::placeholder{color:#9aa3ad}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{height:34px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+.note{font-size:13px;color:var(--muted)}
+.note.green{color:var(--green-dk)}
+.subhead{font-size:13px;font-weight:600;color:var(--label);margin:2px 0 -4px}
+.tint{background:var(--green-tint);border:1px solid #d8ebe1;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.tint .t-title{font-size:14px;font-weight:600;color:var(--green-dk)}
+.tint .t-help{font-size:12.5px;color:#4a6b5c;margin-top:-6px}
+.grey{background:var(--grey-box);border:1px solid #e6eaee;border-radius:10px;padding:14px 16px}
+.dashed{height:38px;padding:0 16px;border:1px dashed var(--green);background:#fff;color:var(--green);border-radius:6px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.dashed:hover{background:var(--green-tint)}
+.city{display:grid;grid-template-columns:1fr 110px 74px 28px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #dfe9e3}
+.city:first-child{border-top:none}
+.city .cn{font-size:14px;font-weight:600}
+.city .cd{font-size:11.5px;color:#6b7a72}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;overflow:hidden;height:32px;background:#fff}
+.step button{width:28px;height:30px;border:0;background:#fff;cursor:pointer;font-size:15px;color:var(--muted)}
+.step button:hover{background:var(--green-soft);color:var(--green)}
+.step .v{flex:1;text-align:center;font-size:13px;font-weight:600}
+.mini{height:30px;padding:0 10px;border:1px solid var(--line);background:#fff;border-radius:6px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer}
+.mini[aria-expanded=true]{border-color:var(--green);color:var(--green);background:var(--green-soft)}
+.rm{width:28px;height:28px;border:0;background:transparent;color:#9aa3ad;font-size:17px;cursor:pointer;border-radius:6px}
+.rm:hover{background:#fdeceb;color:var(--red)}
+.cdetail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:8px 0 6px}
+.cdetail label.f{font-size:12px}
+.cdetail input,.cdetail select{height:32px;font-size:13.5px}
+@media (max-width:700px){.cdetail{grid-template-columns:1fr 1fr}}
+.quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.qp{height:28px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.qp[aria-pressed=true]{border-color:var(--green);background:var(--green-soft);color:var(--green-dk);font-weight:600}
+.dupe{margin-top:6px;font-size:12.5px;color:var(--red);display:none}
+.dupe.on{display:block}
+.foot{border-top:1px solid var(--rule);padding:14px 30px;display:flex;align-items:center;gap:14px}
+.foot .fnote{font-size:13px;color:var(--muted)}
+.foot .right{margin-left:auto;display:flex;gap:10px}
+.btn-save{height:40px;padding:0 20px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn-save:hover{background:var(--grey-box)}
+.btn-send{height:40px;padding:0 20px;border-radius:6px;border:1px solid var(--green);background:var(--green);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn-send:hover{background:var(--green-dk)}
+.status{font-size:12.5px;color:var(--green-dk)}
+.trav{border:1px solid #dde2e8;border-radius:10px;overflow:hidden}
+.trav-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 14px;height:44px;background:var(--grey-box)}
+.trav-head .t{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.trav-head .tag{background:#d9f3e8;color:var(--green-dk);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:600}
+.trav-body{padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trav-body .span3{grid-column:span 3}
+@media (max-width:700px){.trav-body{grid-template-columns:1fr}.trav-body .span3{grid-column:span 1}}
+/* record panel: off the reading path until asked for */
+.fab{position:fixed;right:16px;bottom:16px;height:40px;padding:0 14px;border-radius:999px;border:1px solid #cfd6dd;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(20,30,50,.16);display:flex;align-items:center;gap:8px;z-index:50}
+.fab .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.fab b{color:var(--green-dk);font-weight:700}
+.panel{position:fixed;right:16px;bottom:16px;width:392px;max-height:calc(100vh - 32px);background:#fff;border:1px solid #d8dee5;border-radius:12px;box-shadow:0 16px 44px rgba(20,30,50,.22);display:none;flex-direction:column;overflow:hidden;z-index:60}
+.panel.open{display:flex}
+.panel-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--rule)}
+.panel-head h2{margin:0;font-size:13.5px;font-weight:650}
+.panel-head .p-sub{font-size:11.5px;color:var(--muted);margin-left:auto}
+.icon{width:26px;height:26px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--muted);font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center}
+.meter{padding:10px 14px;border-bottom:1px solid var(--rule)}
+.meter-top{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.meter-top b{color:var(--ink)}
+.bar{height:5px;border-radius:99px;background:#e9edf1;overflow:hidden}
+.bar > i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .25s ease}
+.flags{padding:0 14px}
+.flag{border-radius:7px;padding:8px 10px;font-size:12px;line-height:1.4;margin-top:8px}
+.flag b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.flag.dup{background:#fdeeeb;border:1px solid #f2c9c0;color:#8d2c1a}
+.flag.miss{background:var(--grey-box);border:1px solid #e2e7ec;color:#4b5560}
+.flag.good{background:#e9f6ef;border:1px solid #bfe2cf;color:#0a5e42}
+.jsonwrap{padding:10px 8px 8px 14px;max-height:40vh;overflow:auto}
+pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.5;color:#243040;white-space:pre;tab-size:2}
+.panel-foot{border-top:1px solid var(--rule);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.panel-foot .n2{font-size:11.5px;color:var(--muted);line-height:1.3}
+.copy{white-space:nowrap;margin-left:auto;height:32px;padding:0 13px;border-radius:6px;border:1px solid var(--green);background:var(--green);color:#fff;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.copy.done{background:var(--green-dk)}
+[hidden]{display:none !important}
 
-  /* header */
-  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:20px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-  .mark{width:26px;height:26px;border-radius:7px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;letter-spacing:.02em}
-  .brand span{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
-  h1{font-size:26px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
-  .sub{color:var(--muted);font-size:14px;max-width:640px;margin:0}
-  .badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:4px}
-  .badge{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);white-space:nowrap}
-  .badge b{color:var(--ink);font-weight:600}
-
-  /* layout */
-  .grid{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:22px;align-items:start}
-  @media (max-width:1060px){ .grid{grid-template-columns:1fr} .panel{position:static !important} }
-
-  /* blocks */
-  .block{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 15px 14px;margin-bottom:12px}
-  .block-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
-  .num{width:22px;height:22px;border-radius:6px;background:var(--green-soft);color:var(--green);border:1px solid var(--green-line);
-       font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-  .block-head h2{font-size:15px;margin:0;font-weight:650;letter-spacing:-.005em}
-  .block-head .hint{margin-left:auto;font-size:12px;color:var(--faint);text-align:right}
-
-  .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
-  .row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .row.one{grid-template-columns:1fr}
-  .row:last-child{margin-bottom:0}
-  @media (max-width:640px){ .row,.row.three{grid-template-columns:1fr} }
-
-  .field{min-width:0}
-  .field > label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px}
-  .field .req{color:var(--red);margin-left:2px}
-  .new{display:inline-block;margin-left:5px;font-size:10px;font-weight:700;color:var(--green);background:var(--green-soft);
-       border:1px solid var(--green-line);border-radius:4px;padding:0 4px;line-height:15px;vertical-align:1px}
-  input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select{
-    width:100%;height:38px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);
-    font:inherit;font-size:14px;padding:0 10px;outline:none;appearance:none;
-  }
-  select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%235c6875' stroke-width='1.5' stroke-linecap='round'/></svg>");
-         background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
-  input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(11,122,84,.12)}
-  input::placeholder{color:#a8b1bc}
-  .fhint{font-size:11.5px;color:var(--faint);margin-top:5px}
-  .fhint.warn{color:var(--amber)}
-  .fhint.ok{color:var(--green)}
-
-  /* chips */
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{height:32px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--ink);
-        font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
-  .chip:hover{border-color:#c3cad3}
-  .chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
-  .chip.small{height:28px;font-size:12.5px;padding:0 10px}
-  .chip.ghost{background:var(--green-soft);border-color:var(--green-line);color:var(--green);font-weight:600}
-
-  /* city rows */
-  .cities{margin-top:10px}
-  .city{display:grid;grid-template-columns:1fr 116px 30px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line-soft)}
-  .city:first-child{border-top:none}
-  .city .cname{font-size:13.5px;font-weight:600}
-  .city .cmeta{font-size:11.5px;color:var(--faint);font-weight:400}
-  .stepper{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;height:32px}
-  .stepper button{width:30px;height:30px;border:0;background:#fff;cursor:pointer;font-size:15px;color:var(--muted);line-height:1}
-  .stepper button:hover{background:var(--green-soft);color:var(--green)}
-  .stepper .n{flex:1;text-align:center;font-size:13px;font-weight:600}
-  .x{width:30px;height:30px;border:0;background:transparent;color:var(--faint);cursor:pointer;font-size:16px;border-radius:6px}
-  .x:hover{background:var(--red-soft);color:var(--red)}
-  .empty{font-size:12.5px;color:var(--faint);padding:8px 0 2px}
-
-  /* panel */
-  .panel{position:fixed;top:14px;right:14px;width:376px;max-height:calc(100vh - 28px);background:#0f1720;border-radius:12px;color:#dbe4ee;overflow:hidden;border:1px solid #0b1118;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(9,14,20,.28);z-index:40}
-  .panel-body{overflow:auto;flex:1 1 auto}
-  .icon-btn{width:24px;height:24px;border-radius:6px;border:1px solid #2b3946;background:#1a2531;color:#c8d5e2;cursor:pointer;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center}
-  body.panel-min .panel{max-height:none;width:auto;top:auto;bottom:14px}
-  body.panel-min .panel-body,body.panel-min .panel-foot{display:none}
-  body.panel-min .panel-head{border-bottom:none}
-  @media (max-width:1180px){.panel{position:static;width:auto;max-height:none;margin-top:12px}body.panel-min .panel{display:none}}
-  .panel-head{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #1e2a36}
-  .dot{width:7px;height:7px;border-radius:50%;background:#37d399;box-shadow:0 0 0 3px rgba(55,211,153,.16)}
-  .panel-head h2{font-size:13.5px;margin:0;font-weight:650;letter-spacing:.01em;color:#fff}
-  .panel-head .p-sub{font-size:11.5px;color:#7d8c9c;margin-left:auto}
-  .meter{padding:12px 16px;border-bottom:1px solid #1e2a36}
-  .meter-top{display:flex;justify-content:space-between;font-size:11.5px;color:#8b9aa9;margin-bottom:7px}
-  .meter-top b{color:#e8eef5;font-weight:600}
-  .bar{height:5px;border-radius:99px;background:#1d2833;overflow:hidden}
-  .bar > i{display:block;height:100%;background:#37d399;border-radius:99px;transition:width .25s ease}
-  .json-wrap{padding:10px 6px 6px 14px;max-height:42vh;overflow:auto}
-  pre{margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.55;color:#c8d5e2;white-space:pre;tab-size:2}
-  .k{color:#7fb3ff}
-  .s{color:#8fe0b0}
-  .n{color:#f0b775}
-  .null{color:#5d6b7a}
-  .punc{color:#5d6b7a}
-  .panel-foot{border-top:1px solid #1e2a36;padding:12px 16px;display:flex;align-items:center;gap:12px}
-  .panel-foot .note{font-size:11.5px;color:#7d8c9c;line-height:1.35}
-  .copy{margin-left:auto;height:34px;padding:0 14px;border-radius:8px;border:1px solid #2b3946;background:#1a2531;color:#e8eef5;
-        font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
-  .copy:hover{background:#22303e;border-color:#3a4b5c}
-  .copy.done{background:#12352a;border-color:#1d5c46;color:#8fe0b0}
-
-  .flags{padding:0 16px 12px}
-  .flag{border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.4;margin-top:8px}
-  .flag b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;font-weight:700}
-  .flag.dup{background:#3a1d18;border:1px solid #5e2c23;color:#f3c4b8}
-  .flag.dup b{color:#f0a08e}
-  .flag.miss{background:#1c2530;border:1px solid #2b3946;color:#a8b6c4}
-  .flag.miss b{color:#8b9aa9}
-  .flag.good{background:#122d25;border:1px solid #1d5c46;color:#a7e3c7}
-  .flag.good b{color:#5fd3a5}
-
-  /* footer actions */
-  .actions{display:flex;align-items:center;gap:12px;margin-top:6px}
-  .primary{height:42px;padding:0 20px;border-radius:9px;border:1px solid var(--green);background:var(--green);color:#fff;
-           font:inherit;font-size:14px;font-weight:650;cursor:pointer}
-  .primary:hover{background:#0a6c4a}
-  .status{font-size:12.5px;color:var(--muted)}
-  .status.ok{color:var(--green)}
-  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--faint);margin:0 0 14px}
-  .legend span{display:flex;align-items:center;gap:6px}
-  .legend .sw{width:10px;height:10px;border-radius:3px;background:var(--green-soft);border:1px solid var(--green-line)}
-  .foot{margin-top:18px;font-size:12px;color:var(--faint);line-height:1.5}
-  [hidden]{display:none !important}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-</style>
-</head>
-<body class="panel-open">
-<div class="wrap">
-
-  <header class="top">
+/* footer stays reachable on a long page */
+.foot{position:sticky;bottom:0;z-index:20;background:#fff;border-radius:0 0 16px 16px;box-shadow:0 -1px 0 var(--rule)}
+</style></head><body>
+<div class="page">
+<div class="card">
+  <div class="head">
     <div>
-      <div class="brand"><div class="mark">N</div><span>NAMA</span></div>
-      <h1>Add Lead — one page</h1>
-      <p class="sub">Everything the desk needs before the first call, on one screen. Nothing is sent anywhere; the record NAMA would store is built live beside the form.</p>
+      <h1>Add Lead</h1>
+      <div class="sub">Leads &gt; Add Query · all details on one page. Fields marked <span style="color:var(--red)">*</span> are required; the rest can be updated later.</div>
     </div>
-    <div class="badges">
-      <div class="badge">Prototype · <b>not connected to NAMA</b></div>
-      <div class="badge">No login · <b>no backend</b></div>
-    </div>
-  </header>
+    <div class="draft" id="draft">Draft auto-saved</div>
+  </div>
+  <div class="body">
+    <section class="sec">
+      <div class="sec-head"><span class="n">1</span><h2>Lead type <span class="hint">(choose first, the form below changes to match)</span></h2></div>
+      <div class="pills" id="typePills"></div>
+    </section>
 
-  <div class="legend">
-    <span><span class="sw"></span> marked <span class="new">+</span> is a field Add Lead does not have today</span>
-    <span>Only the starred fields are required</span>
+    <section class="sec">
+      <div class="sec-head"><span class="n">2</span><h2 id="custTitle">Customer details <span class="hint" id="custHint">(direct customer)</span></h2></div>
+      <div class="grid" id="b2cFields">
+        <label class="f"><span>Customer name <span class="req">*</span></span><input id="name" type="text" placeholder="e.g. Rahul Sharma" autocomplete="off"></label>
+        <label class="f"><span>Mobile number <span class="req">*</span></span><input id="phone" type="tel" placeholder="+91" autocomplete="off"></label>
+        <label class="f"><span>Email ID</span><input id="email" type="email" placeholder="name@email.com" autocomplete="off"></label>
+        <label class="f"><span>Alternate number</span><input id="alt" type="tel" placeholder="+91" autocomplete="off"></label>
+        <label class="f"><span>Lead source</span><select id="source"></select></label>
+        <label class="f"><span>City</span><input id="city" type="text" placeholder="e.g. Delhi" autocomplete="off"></label>
+        <label class="f span2"><span>Referrer or partner name</span><input id="partner" type="text" placeholder="Who sent this to us, if anyone" autocomplete="off"></label>
+      </div>
+      <div class="dupe" id="dupeB2C"></div>
+      <div id="b2bWrap" hidden>
+        <div class="grid">
+          <label class="f"><span>Company / Travel agency name <span class="req">*</span></span><input id="company" type="text" placeholder="e.g. Sunrise Travels" autocomplete="off"></label>
+          <label class="f"><span>Contact person <span class="req">*</span></span><input id="contact" type="text" placeholder="Person we deal with" autocomplete="off"></label>
+          <label class="f"><span>Email ID <span class="req">*</span></span><input id="emailB" type="email" placeholder="name@company.com" autocomplete="off"></label>
+          <label class="f"><span>Main number <span class="req">*</span></span><input id="phoneB" type="tel" placeholder="+91" autocomplete="off"></label>
+          <label class="f"><span>Second number</span><input id="alt2" type="tel" placeholder="+91" autocomplete="off"></label>
+          <label class="f"><span>Lead source</span><select id="sourceB"></select></label>
+        </div>
+        <div class="subhead" style="margin-top:14px">Address</div>
+        <div class="grid" style="margin-top:10px">
+          <label class="f"><span>Address line</span><input id="addr" type="text" placeholder="Building, street" autocomplete="off"></label>
+          <label class="f"><span>Area</span><input id="area" type="text" placeholder="Locality / area" autocomplete="off"></label>
+          <label class="f"><span>City</span><input id="cityB" type="text" placeholder="e.g. Mumbai" autocomplete="off"></label>
+          <label class="f"><span>PIN code</span><input id="pin" type="text" placeholder="6 digits" autocomplete="off"></label>
+        </div>
+        <div class="dupe" id="dupeB2B"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head"><span class="n">3</span><h2>Trip details</h2></div>
+      <div class="grid">
+        <label class="f"><span id="styleLabel">Travel style</span><select id="style"></select></label>
+        <label class="f"><span>Query type <span class="req">*</span></span><select id="queryType"></select></label>
+        <label class="f"><span>Adults <span class="req">*</span></span><input id="adults" type="number" min="0" max="500" value="1"></label>
+        <label class="f"><span>Children</span><input id="kids" type="number" min="0" max="12" value="0"></label>
+      </div>
+      <div class="grid">
+        <label class="f" id="startWrap"><span>Travel start date <span class="req">*</span></span><input id="start" type="date"></label>
+        <label class="f" id="endWrap"><span>Travel end date <span class="req">*</span></span><input id="end" type="date"></label>
+        <label class="f" id="monthWrap" hidden><span>Travel month</span><select id="month"></select></label>
+        <label class="f"><span>Duration (nights)</span><input id="nightsOut" type="text" value="auto-calc" readonly tabindex="-1"></label>
+        <label class="f"><span>Departure city</span><input id="departure" type="text" placeholder="e.g. Mumbai" autocomplete="off"></label>
+      </div>
+      <div class="note"><a href="#" id="monthToggle" style="color:var(--green);text-decoration:none">Customer does not know the dates? Use a month</a></div>
+      <div class="grid">
+        <label class="f"><span>Budget per person</span><input id="budgetPP" type="number" min="0" placeholder="e.g. 75000"></label>
+        <label class="f"><span>Currency</span><select id="currency"><option>INR</option><option>USD</option><option>EUR</option><option>AED</option><option>GBP</option></select></label>
+        <label class="f"><span>Total budget, if they said it</span><input id="budgetTotal" type="number" min="0" placeholder="Optional"></label>
+        <label class="f"><span>Group size</span><select id="groupSize"><option value="">Not stated</option><option>Up to 10</option><option>11 to 25</option><option>26 to 50</option><option>51 to 100</option><option>101 to 250</option><option>250+</option></select></label>
+      </div>
+      <div class="grid">
+        <label class="f"><span>Infants</span><input id="infants" type="number" min="0" max="6" value="0"></label>
+        <label class="f span2" id="kidAgeWrap" hidden><span>Age of each child</span><div class="pills" id="kidAges" style="gap:6px"></div></label>
+      </div>
+      <div class="tint">
+        <div class="t-title">Itinerary builder</div>
+        <div class="t-help">Dates are set above. Pick the destination, add its cities in order, then fill transfer, hotel, meals and sightseeing for each city.</div>
+        <div class="grid two">
+          <label class="f"><span>Destination <span class="req">*</span></span><select id="country"><option value="">Select destination</option></select></label>
+          <label class="f"><span>Add city</span><select id="cityAdd"><option value="">+ Choose city</option></select></label>
+        </div>
+        <div id="cityList"></div>
+        <div class="note" id="cityEmpty">No cities yet. Choose a destination, then add cities such as Athens, Mykonos and Santorini.</div>
+        <div class="note" id="cityTotal"></div>
+      </div>
+      <div class="grey">
+        <div class="subhead" style="margin-bottom:10px">Transportation</div>
+        <div class="grid three">
+          <label class="f"><span>Transportation (to destination)</span><select id="transport"><option>Not decided</option><option>Flights</option><option>Train</option><option>Bus / coach</option><option>Cruise</option><option>Self-arranged</option></select></label>
+          <label class="f"><span>Hotel category</span><select id="hotel"><option>Any</option><option>3 star</option><option>4 star</option><option>5 star</option><option>Boutique / villa</option></select></label>
+          <label class="f"><span>Meal plan</span><select id="meal"><option>Any</option><option>Room only</option><option>Breakfast only (CP)</option><option>Half board (MAP)</option><option>Full board (AP)</option><option>All inclusive</option><option>Lunch only</option><option>Dinner only</option><option>Breakfast + lunch</option><option>Breakfast + dinner</option></select></label>
+        </div>
+        <div id="flightWrap" hidden style="margin-top:12px">
+          <div class="grid three">
+            <label class="f"><span>Airline</span><input id="airline" type="text" placeholder="e.g. Emirates" autocomplete="off"></label>
+            <label class="f"><span>Flight number</span><input id="flightNo" type="text" placeholder="e.g. EK 505" autocomplete="off"></label>
+            <label class="f"><span>PNR (optional)</span><input id="pnr" type="text" placeholder="e.g. 8XK2LP" autocomplete="off"></label>
+            <label class="f"><span>From (airport)</span><input id="fromAp" type="text" placeholder="e.g. BOM" autocomplete="off"></label>
+            <label class="f"><span>To (airport)</span><input id="toAp" type="text" placeholder="e.g. ATH" autocomplete="off"></label>
+            <label class="f"><span>Departure date and time</span><input id="depAt" type="text" placeholder="10 Mar, 02:15" autocomplete="off"></label>
+          </div>
+        </div>
+      </div>
+      <div class="grid three">
+        <label class="f"><span>Guide</span><select id="guide"><option>Not included</option><option>Half day</option><option>Full day</option></select></label>
+        <label class="f"><span>Dietary</span><select id="dietary"><option value="">Not stated</option><option>Vegetarian</option><option>Jain</option><option>Vegan</option><option>Halal</option><option>Gluten free</option><option>No restriction</option></select></label>
+        <label class="f"><span>Medical notes</span><input id="medical" type="text" placeholder="e.g. wheelchair at airports" autocomplete="off"></label>
+      </div>
+      <div class="grid two">
+        <label class="f"><span>Accessibility</span><input id="access" type="text" placeholder="e.g. step-free rooms" autocomplete="off"></label>
+        <label class="f"><span>Enquiry note, in their words</span><input id="note" type="text" placeholder="Paste what the customer said" autocomplete="off"></label>
+      </div>
+      <div id="extraWrap" hidden>
+        <div class="subhead" id="extraTitle" style="margin-bottom:10px">Extra details</div>
+        <div id="extraFields"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head"><span class="n">4</span><h2>Traveller details <span class="hint">(optional)</span></h2></div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <button class="dashed" type="button" id="addTraveller">+ Add traveller details</button>
+        <span class="note">Optional. Skip this and go straight to Send to; passport and name details can be added later.</span>
+      </div>
+      <div id="travellerList"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head"><span class="n">5</span><h2>Send to <span class="hint">(this starts a handover thread with the person)</span></h2></div>
+      <div class="grid three">
+        <label class="f"><span>To <span class="req">*</span></span><select id="owner"><option value="">Select person or team</option></select></label>
+        <label class="f"><span>Priority</span><select id="priority"><option>Hot</option><option selected>Warm</option><option>Cold</option></select></label>
+        <label class="f"><span>Follow up by</span><input id="followUp" type="date"></label>
+      </div>
+      <div class="quick"><span>Quick picks:</span><span id="quickPicks" style="display:flex;gap:8px;flex-wrap:wrap"></span><span class="note green" id="suggested">Suggested: Simran has 6 open leads and knows Europe</span></div>
+      <label class="f"><span>Message to the person</span><input id="message" type="text" placeholder="e.g. Client wants Greece in March, please call today" autocomplete="off"></label>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head"><span class="n">6</span><h2>Reminder <span class="hint">(optional)</span></h2></div>
+      <div class="grid">
+        <label class="f"><span>Remind me to</span><select id="followAction"><option>No reminder</option><option>Call the client</option><option>Send quotation</option><option>Follow up</option><option>Schedule a meeting</option><option>Collect documents</option><option>Payment follow-up</option></select></label>
+        <label class="f"><span>Date</span><input id="remDate" type="date"></label>
+        <label class="f"><span>Time</span><input id="followTime" type="time"></label>
+        <label class="f"><span>Remark</span><input id="remark" type="text" placeholder="e.g. Call after 6 pm" autocomplete="off"></label>
+      </div>
+    </section>
   </div>
 
-  <div class="grid">
-
-    <!-- ============ FORM ============ -->
-    <main>
-      <div class="cols">
-
-      <!-- 1 -->
-      <section class="block">
-        <div class="block-head"><div class="num">1</div><h2>Who is enquiring</h2><div class="hint">Customer, not the trip yet</div></div>
-
-        <div class="row">
-          <div class="field">
-            <label>Lead type</label>
-            <div class="chips" id="typeChips"></div>
-          </div>
-          <div class="field">
-            <label>Travel style</label>
-            <div class="chips" id="styleChips"></div>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="field" id="nameField">
-            <label for="name">Customer name <span class="req">*</span></label>
-            <input id="name" type="text" placeholder="e.g. Priya Menon" autocomplete="off">
-          </div>
-          <div class="field" id="companyField" hidden>
-            <label for="company">Company / agency</label>
-            <input id="company" type="text" placeholder="e.g. Bright Travels, Bengaluru" autocomplete="off">
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="field">
-            <label for="phone">Mobile <span class="req">*</span></label>
-            <input id="phone" type="tel" placeholder="+91 98450 12345 or +971 50 123 4567" autocomplete="off">
-            <div class="fhint" id="phoneHint">Any country, landline or mobile</div>
-          </div>
-          <div class="field">
-            <label for="whatsapp">WhatsApp, if different <span class="new">+</span></label>
-            <input id="whatsapp" type="tel" placeholder="Leave blank if the same" autocomplete="off">
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" type="email" placeholder="name@example.com" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="city">Customer city</label>
-            <input id="city" type="text" placeholder="e.g. Kochi" autocomplete="off">
-          </div>
-        </div>
-
-        <details class="more">
-          <summary>More contact and address <span class="new">+</span></summary>
-          <div class="row three" style="margin-top:9px">
-            <div class="field"><label for="alt">Alternate number</label><input id="alt" type="tel" placeholder="+91" autocomplete="off"></div>
-            <div class="field"><label for="alt2">Second number</label><input id="alt2" type="tel" placeholder="+91" autocomplete="off"></div>
-            <div class="field"><label for="contact">Contact person</label><input id="contact" type="text" placeholder="Person we deal with" autocomplete="off"></div>
-          </div>
-          <div class="row three">
-            <div class="field"><label for="addr">Address line</label><input id="addr" type="text" placeholder="Building, street" autocomplete="off"></div>
-            <div class="field"><label for="area">Area</label><input id="area" type="text" placeholder="Locality" autocomplete="off"></div>
-            <div class="field"><label for="pin">PIN code</label><input id="pin" type="text" placeholder="6 digits" autocomplete="off"></div>
-          </div>
-        </details>
-
-        <div id="dupeSlot"></div>
-      </section>
-
-      <!-- 2 -->
-      <section class="block">
-        <div class="block-head"><div class="num">2</div><h2>Trip and dates</h2><div class="hint">Dates, or just the month</div></div>
-
-        <div class="row three">
-          <div class="field">
-            <label for="country">Destination</label>
-            <select id="country"><option value="">Select a country</option></select>
-          </div>
-          <div class="field">
-            <label for="departure">Departure city</label>
-            <input id="departure" type="text" placeholder="e.g. Mumbai" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="queryType">Query type</label>
-            <select id="queryType"></select>
-          </div>
-        </div>
-
-        <div class="field" style="margin-bottom:10px">
-          <label>When <span class="new">+</span></label>
-          <div class="chips" id="dateModeChips"></div>
-        </div>
-
-        <div class="row three" id="exactDates">
-          <div class="field">
-            <label for="start">Start date</label>
-            <input id="start" type="date">
-          </div>
-          <div class="field">
-            <label for="end">End date</label>
-            <input id="end" type="date">
-          </div>
-          <div class="field">
-            <label>Trip length</label>
-            <input id="nightsOut" type="text" value="—" readonly tabindex="-1" style="background:#f7f9fa;color:var(--muted)">
-          </div>
-        </div>
-
-        <div class="row" id="monthDates" hidden>
-          <div class="field">
-            <label for="month">Month</label>
-            <select id="month"><option value="">Select a month</option></select>
-            <div class="fhint">Most customers know the month before they know the dates</div>
-          </div>
-          <div class="field">
-            <label for="monthNights">Approximate nights</label>
-            <input id="monthNights" type="number" min="1" max="60" placeholder="e.g. 6">
-          </div>
-        </div>
-
-        <div style="margin-top:12px">
-          <label style="display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:6px">Cities, in order</label>
-          <div class="chips" id="cityChips"></div>
-          <div class="cities" id="cityRows"></div>
-          <div class="fhint" id="cityTotal"></div>
-        </div>
-      </section>
-
-      <!-- 3 -->
-      <section class="block">
-        <div class="block-head"><div class="num">3</div><h2>Party and budget</h2><div class="hint">Party, ages, money</div></div>
-
-        <div class="row three">
-          <div class="field">
-            <label for="groupSize">Group size</label>
-            <select id="groupSize">
-              <option value="">Not stated</option><option>Up to 10</option><option>11 to 25</option>
-              <option>26 to 50</option><option>51 to 100</option><option>101 to 250</option><option>250+</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="adults">Adults <span class="req">*</span></label>
-            <input id="adults" type="number" min="0" max="500" value="2">
-            <div class="fhint">No cap of 50 — a 120-person group fits</div>
-          </div>
-          <div class="field">
-            <label for="kids">Children</label>
-            <input id="kids" type="number" min="0" max="12" value="0">
-          </div>
-          <div class="field">
-            <label for="infants">Infants <span class="new">+</span></label>
-            <input id="infants" type="number" min="0" max="6" value="0">
-            <div class="fhint">Under 2 — airlines price them differently</div>
-          </div>
-        </div>
-
-        <div class="row one" id="kidAgesRow" hidden>
-          <div class="field">
-            <label>Age of each child</label>
-            <div class="chips" id="kidAges"></div>
-          </div>
-        </div>
-
-        <div class="row three">
-          <div class="field">
-            <label for="budgetPP">Budget per person</label>
-            <input id="budgetPP" type="number" min="0" placeholder="e.g. 45000">
-          </div>
-          <div class="field">
-            <label for="currency">Currency</label>
-            <select id="currency">
-              <option>INR</option><option>USD</option><option>EUR</option><option>AED</option><option>GBP</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="budgetTotal">Total budget, if they said it <span class="new">+</span></label>
-            <input id="budgetTotal" type="number" min="0" placeholder="Optional">
-          </div>
-        </div>
-
-        <div class="row three">
-          <div class="field">
-            <label for="dietary">Dietary <span class="new">+</span></label>
-            <select id="dietary">
-              <option value="">Not stated</option>
-              <option>Vegetarian</option><option>Jain</option><option>Vegan</option>
-              <option>Halal</option><option>Gluten free</option><option>No restriction</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="medical">Medical notes <span class="new">+</span></label>
-            <input id="medical" type="text" placeholder="e.g. wheelchair at airports" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="access">Accessibility <span class="new">+</span></label>
-            <input id="access" type="text" placeholder="e.g. step-free rooms" autocomplete="off">
-          </div>
-        </div>
-      </section>
-
-      <!-- 4 -->
-      <section class="block">
-        <div class="block-head"><div class="num">4</div><h2>Travel and stay</h2><div class="hint">The two lines that move a quote</div></div>
-
-        <div class="row three">
-          <div class="field">
-            <label for="transport">Transport to destination <span class="new">+</span></label>
-            <select id="transport">
-              <option>Not decided</option><option>Flights</option><option>Train</option>
-              <option>Bus</option><option>Cruise</option><option>Self-arranged</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="guide">Guide <span class="new">+</span></label>
-            <select id="guide">
-              <option>Not included</option><option>Half day</option><option>Full day</option>
-            </select>
-            <div class="fhint">In Europe the guide costs more than the activity</div>
-          </div>
-          <div class="field">
-            <label for="hotel">Hotel category</label>
-            <select id="hotel">
-              <option>Any</option><option>3 star</option><option>4 star</option><option>5 star</option><option>Boutique / villa</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="flightRow" hidden>
-          <div class="row three">
-            <div class="field"><label for="airline">Airline</label><input id="airline" type="text" placeholder="e.g. Emirates" autocomplete="off"></div>
-            <div class="field"><label for="flightNo">Flight number</label><input id="flightNo" type="text" placeholder="e.g. EK 505" autocomplete="off"></div>
-            <div class="field"><label for="pnr">PNR, if held</label><input id="pnr" type="text" placeholder="e.g. 8XK2LP" autocomplete="off"></div>
-          </div>
-          <div class="row three">
-            <div class="field"><label for="fromAp">From airport</label><input id="fromAp" type="text" placeholder="e.g. BOM" autocomplete="off"></div>
-            <div class="field"><label for="toAp">To airport</label><input id="toAp" type="text" placeholder="e.g. ATH" autocomplete="off"></div>
-            <div class="field"><label for="depAt">Departure date and time</label><input id="depAt" type="text" placeholder="10 Mar, 02:15" autocomplete="off"></div>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="field">
-            <label for="meal">Meal plan</label>
-            <select id="meal">
-              <option>Any</option><option>Room only</option><option>Breakfast only (CP)</option>
-              <option>Half board (MAP)</option><option>Full board (AP)</option><option>All inclusive</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="note">Enquiry note, in their words</label>
-            <input id="note" type="text" placeholder="Paste what the customer said" autocomplete="off">
-          </div>
-        </div>
-      </section>
-
-      <section class="block" id="extraBlock" hidden>
-        <div class="block-head"><div class="num">4b</div><h2 id="extraTitle">Extra details</h2><div class="hint">Opens by lead type and travel style</div></div>
-        <div id="extraFields"></div>
-      </section>
-
-      <!-- 5 -->
-      <section class="block">
-        <div class="block-head"><div class="num">5</div><h2>Where it came from</h2><div class="hint">So a referral is credited to someone</div></div>
-
-        <div class="field" style="margin-bottom:12px">
-          <label>Source <span class="req">*</span></label>
-          <div class="chips" id="sourceChips"></div>
-        </div>
-
-        <div class="row">
-          <div class="field" id="partnerField">
-            <label for="partner">Referrer or partner name <span class="new">+</span></label>
-            <input id="partner" type="text" placeholder="e.g. DSA, agent, existing customer" autocomplete="off">
-            <div class="fhint" id="partnerHint">Fill this and the referral is credited, not lost as “direct”</div>
-          </div>
-          <div class="field">
-            <label>Priority</label>
-            <div class="chips" id="priorityChips"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6 -->
-      <section class="block">
-        <div class="block-head"><div class="num">6</div><h2>Who gets it</h2><div class="hint">Hand over at creation, with a follow-up</div></div>
-
-        <div class="row three">
-          <div class="field">
-            <label for="owner">Assign to <span class="new">+</span></label>
-            <select id="owner"><option value="">Keep it with me</option></select>
-            <div class="fhint" id="ownerHint">Load shown from open leads</div>
-          </div>
-          <div class="field">
-            <label for="followUp">Follow up by <span class="new">+</span></label>
-            <input id="followUp" type="date">
-          </div>
-          <div class="field">
-            <label for="followTime">Time <span class="new">+</span></label>
-            <input id="followTime" type="time">
-          </div>
-          <div class="field">
-            <label for="followAction">Remind me to <span class="new">+</span></label>
-            <select id="followAction">
-              <option>No reminder</option><option>Call the client</option><option>Send quotation</option>
-              <option>Follow up</option><option>Schedule a meeting</option><option>Collect documents</option><option>Payment follow-up</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="row one">
-          <div class="field">
-            <label for="remark">Remark <span class="new">+</span></label>
-            <input id="remark" type="text" placeholder="What the reminder should say" autocomplete="off">
-          </div>
-        </div>
-
-        <div class="row one" id="messageRow" hidden>
-          <div class="field">
-            <label for="message">Message to the person <span class="new">+</span></label>
-            <input id="message" type="text" placeholder="One line, so they know what to do first" autocomplete="off">
-          </div>
-        </div>
-      </section>
-
-      </div>
-      <div class="actions">
-        <button class="primary" type="button" id="saveBtn">Save lead</button>
-        <span class="status" id="status">Nothing typed yet</span>
-      </div>
-
-      <p class="foot">
-        Prototype built for Amol and Vikas, 9 December 2026. It runs as one static page with no backend, no login and no connection to NAMA.
-        Saved entries stay in this browser only. The comparison against today's Add Lead is the nine-page note that came with this link.
-      </p>
-    </main>
-
-    <!-- ============ PANEL ============ -->
-    <aside class="panel" aria-label="What NAMA receives">
-      <div class="panel-head">
-        <span class="dot"></span>
-        <h2>What NAMA receives</h2>
-        <span class="p-sub">live</span>
-        <button class="icon-btn" type="button" id="panelToggle" aria-label="Minimise the record panel" title="Minimise">–</button>
-      </div>
-      <div class="panel-body">
-
-      <div class="meter">
-        <div class="meter-top"><span>Desk-ready</span><span><b id="meterN">0</b> of 18 fields</span></div>
-        <div class="bar"><i id="meterBar" style="width:0%"></i></div>
-      </div>
-
-      <div class="flags" id="flags"></div>
-
-      <div class="json-wrap"><pre id="json"></pre></div>
-      </div>
-
-      <div class="panel-foot">
-        <div class="note">One structured record, ready for Add Lead. Nothing is sent.</div>
-        <button class="copy" type="button" id="copyBtn">Copy record</button>
-      </div>
-    </aside>
-
+  <div class="foot">
+    <span class="fnote">Send Lead saves the lead and delivers it to the person. Save keeps it unassigned.</span>
+    <span class="status" id="status"></span>
+    <span class="right">
+      <button class="btn-save" type="button" id="saveBtn">Save</button>
+      <button class="btn-send" type="button" id="sendBtn">Send Lead</button>
+    </span>
   </div>
 </div>
+</div>
 
+<button class="fab" type="button" id="fab"><span class="dot"></span>What NAMA receives · <b id="fabCount">0 of 18</b></button>
+<div class="panel" id="panel" aria-label="What NAMA receives">
+  <div class="panel-head">
+    <h2>What NAMA receives</h2><span class="p-sub">live</span>
+    <button class="icon" type="button" id="panelClose" aria-label="Close">×</button>
+  </div>
+  <div class="meter">
+    <div class="meter-top"><span>Desk-ready</span><span><b id="meterN">0</b> of 18 fields</span></div>
+    <div class="bar"><i id="meterBar" style="width:0%"></i></div>
+  </div>
+  <div class="flags" id="flags"></div>
+  <div class="jsonwrap"><pre id="json"></pre></div>
+  <div class="panel-foot"><span class="n2">One structured record, ready for Add Lead. Nothing is sent.</span><button class="copy" type="button" id="copyBtn">Copy record</button></div>
+</div>
 <script>
 (function(){
-  "use strict";
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+function el(t,c,x){ var n=document.createElement(t); if(c) n.className=c; if(x!=null) n.textContent=x; return n; }
 
-  /* ---------- reference data (demo) ---------- */
-  var COUNTRIES = {
-    "Greece": ["Athens","Mykonos","Santorini","Crete","Rhodes","Naxos"],
-    "Italy": ["Rome","Florence","Venice","Amalfi Coast","Milan","Sicily"],
-    "Spain": ["Madrid","Barcelona","Seville","Valencia","Granada"],
-    "France": ["Paris","Nice","Lyon","Provence","Bordeaux"],
-    "Switzerland": ["Zurich","Lucerne","Interlaken","Zermatt","Geneva"],
-    "Germany": ["Berlin","Munich","Frankfurt","Bavaria"],
-    "Czechia": ["Prague","Cesky Krumlov","Brno"],
-    "Turkey": ["Istanbul","Cappadocia","Antalya","Pamukkale"],
-    "UAE": ["Dubai","Abu Dhabi","Ras Al Khaimah"],
-    "Thailand": ["Bangkok","Phuket","Krabi","Pattaya","Chiang Mai"],
-    "Indonesia": ["Bali","Ubud","Seminyak","Nusa Dua","Lombok"],
-    "Maldives": ["Male","Maafushi","Resort island"],
-    "Sri Lanka": ["Colombo","Kandy","Galle","Nuwara Eliya"],
-    "Nepal": ["Kathmandu","Pokhara","Chitwan","Nagarkot"],
-    "Bhutan": ["Thimphu","Paro","Punakha","Phobjikha"],
-    "Vietnam": ["Hanoi","Ha Long Bay","Hoi An","Ho Chi Minh City","Da Nang"],
-    "Japan": ["Tokyo","Kyoto","Osaka","Hakone","Hiroshima"],
-    "Egypt": ["Cairo","Luxor","Aswan","Sharm El Sheikh"],
-    "Georgia": ["Tbilisi","Kazbegi","Batumi","Kakheti"],
-    "India": ["Kerala","Goa","Rajasthan","Kashmir","Ladakh","Andaman"],
-    "Kenya": ["Nairobi","Masai Mara","Diani"],
-    "Singapore": ["Singapore"],
-    "Malaysia": ["Kuala Lumpur","Langkawi","Penang"],
-    "United Kingdom": ["London","Edinburgh","Manchester","Bath"]
-  };
+var COUNTRIES = {
+  "Greece":["Athens","Mykonos","Santorini","Crete","Rhodes","Naxos"],
+  "Italy":["Rome","Florence","Venice","Amalfi Coast","Milan"],
+  "Turkey":["Istanbul","Cappadocia","Antalya","Pamukkale"],
+  "Dubai / UAE":["Dubai","Abu Dhabi","Ras Al Khaimah"],
+  "Thailand":["Bangkok","Phuket","Krabi","Pattaya","Chiang Mai"],
+  "Bali":["Ubud","Seminyak","Nusa Dua","Kuta"],
+  "Maldives":["Male","Maafushi","Resort island"],
+  "Switzerland":["Zurich","Lucerne","Interlaken","Zermatt","Geneva"],
+  "Kashmir":["Srinagar","Gulmarg","Pahalgam","Sonamarg"],
+  "Afghanistan":["Kabul","Bamiyan","Herat"],
+  "Spain":["Madrid","Barcelona","Seville","Granada"],
+  "France":["Paris","Nice","Lyon","Provence"],
+  "Japan":["Tokyo","Kyoto","Osaka","Hakone"],
+  "Vietnam":["Hanoi","Ha Long Bay","Hoi An","Ho Chi Minh City"],
+  "Sri Lanka":["Colombo","Kandy","Galle","Nuwara Eliya"],
+  "Nepal":["Kathmandu","Pokhara","Chitwan"],
+  "Bhutan":["Thimphu","Paro","Punakha"],
+  "Egypt":["Cairo","Luxor","Aswan"],
+  "Georgia":["Tbilisi","Kazbegi","Batumi"],
+  "Kenya":["Nairobi","Masai Mara","Diani"],
+  "Singapore":["Singapore"],
+  "Malaysia":["Kuala Lumpur","Langkawi","Penang"],
+  "United Kingdom":["London","Edinburgh","Manchester"],
+  "Germany":["Berlin","Munich","Frankfurt"]
+};
+var TEAM = [
+  {name:"Ravi", team:"Ops", open:9},{name:"Naresh", team:"Ops", open:14},
+  {name:"Tareque", team:"Sales", open:7},{name:"Alina", team:"Sales", open:3},
+  {name:"Simran", team:"Sales", open:6},{name:"Haniya", team:"Sales", open:11},
+  {name:"Puneet", team:"AGM", open:5}
+];
+var SOURCES = ["Select","Website","Phone call","Walk-in","Referral","WhatsApp","Email","Social media","Portal","Direct"];
+var QUERY = ["Package","Flight","Hotel","Visa","Transfer","Activity","Insurance","Forex","Other"];
+var TYPES = ["B2B","B2C","MICE","Business travel","Conference"];
+var EXISTING = [
+  {name:"Priya Menon", phone:"919845012345", email:"priya.menon@gmail.com", trip:"Kerala, 4 nights", owner:"Naresh", when:"3 Dec"},
+  {name:"Arjun Rao", phone:"919886044521", email:"arjun.rao@outlook.com", trip:"Bali honeymoon", owner:"Simran", when:"28 Nov"},
+  {name:"Meera Iyer", phone:"919900077120", email:"meera@brighttravels.in", trip:"Greece, 8 nights", owner:"Ravi", when:"1 Dec"}
+];
+function styleList(t){
+  if(t==="MICE"||t==="Conference") return ["Meetings","Incentive","Conferences","Events"];
+  if(t==="B2B") return ["Leisure","Honeymoon","Family","Adventure"];
+  if(t==="Business travel") return ["Business","Leisure"];
+  return ["Leisure","Honeymoon","Family","Adventure","Wellness"];
+}
+var EXTRA = {
+  "MICE":{title:"MICE details",fields:[["Event / group name","text","e.g. Annual sales meet"],["Number of delegates","num","0"],["Budget per delegate","num","e.g. 45000"],["Venue type","sel",["Hotel banquet","Resort","Convention centre","Outdoor"]],["Meeting halls needed","num","0"],["Catering","sel",["Breakfast only","Half board","Full board","Gala dinner"]],["AV and stage setup","sel",["Basic","Full setup","Not needed"]]]},
+  "Conference":{title:"Conference details",fields:[["Conference name","text","e.g. Tech Summit 2027"],["Number of delegates","num","0"],["Days of sessions","num","0"],["Hall capacity needed","num","0"],["Speaker rooms","num","0"],["Registration desk support","sel",["Yes","No"]],["Translation / interpreters","sel",["Not needed","Needed"]],["Live streaming","sel",["No","Yes"]]]},
+  "Honeymoon":{title:"Honeymoon details",fields:[["Wedding date","date",""],["Room setup","sel",["Standard","Flower decoration","Candle-light dinner","Honeymoon suite"]],["Surprise request","text","e.g. cake on arrival"],["Transfers","sel",["Private","Shared is fine"]]]},
+  "Family":{title:"Family details",fields:[["Senior citizens","num","0"],["Connecting rooms","sel",["No","Yes"]],["Kid-friendly activities","sel",["Yes","No"]]]},
+  "Adventure":{title:"Adventure details",fields:[["Main activity","sel",["Trekking","Water sports","Safari","Skiing","Camping"]],["Fitness level","sel",["Easy","Moderate","Challenging"]],["Gear / permits","sel",["Not needed","Gear rental","Permits needed","Both"]]]},
+  "Business":{title:"Business trip details",fields:[["Meeting city / venue","text",""],["Preferred flight time","sel",["Morning","Afternoon","Evening"]],["Hotel near venue","sel",["Yes","No"]]]},
+  "Wellness":{title:"Wellness details",fields:[["Programme","sel",["Yoga","Ayurveda","Spa","Detox"]],["Diet preference","sel",["Vegetarian","Vegan","Jain","No restriction"]],["Health notes","text","Anything we should know"]]}
+};
+var CITY_FIELDS = [
+  ["Transfer in","sel",["Not included","Airport pick-up, private","Airport pick-up, SIC","Port pick-up, private","Hotel to hotel, private","Hotel to hotel, SIC","Ferry","Domestic flight","Train"]],
+  ["Hotel category","sel",["Select","3 star","4 star","5 star","Boutique / villa"]],
+  ["Hotel name","text","e.g. Mykonos Blu"],
+  ["Room type","sel",["Select","Single","Double","Twin sharing","Twin bed","Triple","Quad","Family room","Suite"]],
+  ["Meal plan","sel",["Select","Room only","Breakfast only (CP)","Half board (MAP)","Full board (AP)","All inclusive","Lunch only","Dinner only","Breakfast + lunch","Breakfast + dinner"]],
+  ["City tour","sel",["Not included","SIC","Private"]],
+  ["Sightseeing","sel",["Not included","SIC","Private"]],
+  ["Guide","sel",["Not included","Half day","Full day"]],
+  ["Sightseeing places / notes","text","e.g. Acropolis, Plaka walk"],
+  ["Departure transfer","sel",["Not included","Airport drop, private","Airport drop, SIC"]]
+];
 
-  var TEAM = [
-    { name: "Ravi", role: "Ops", open: 9 },
-    { name: "Naresh", role: "Ops", open: 14 },
-    { name: "Tareque", role: "Sales", open: 7 },
-    { name: "Alina", role: "Sales", open: 3 },
-    { name: "Simran", role: "Sales", open: 6 },
-    { name: "Haniya", role: "Sales", open: 11 },
-    { name: "Puneet", role: "AGM", open: 5 }
-  ];
+var S = {type:"B2C", style:"Leisure", queryType:"Package", name:"", phone:"", email:"", alt:"", source:"", city:"", partner:"",
+ company:"", contact:"", emailB:"", phoneB:"", alt2:"", sourceB:"", addr:"", area:"", cityB:"", pin:"",
+ adults:1, kids:0, kidAges:[], infants:0, groupSize:"", dateMode:"exact", start:"", end:"", month:"", nights:"",
+ departure:"", budgetPP:"", currency:"INR", budgetTotal:"", country:"", cities:[], transport:"Not decided",
+ hotel:"Any", meal:"Any", guide:"Not included", airline:"", flightNo:"", pnr:"", fromAp:"", toAp:"", depAt:"",
+ dietary:"", medical:"", access:"", note:"", extra:{}, travellers:[],
+ owner:"", priority:"Warm", followUp:"", message:"", followAction:"No reminder", remDate:"", followTime:"", remark:""};
 
-  /* existing leads, so the duplicate check has something to check against */
-  var EXISTING = [
-    { name: "Priya Menon", phone: "919845012345", email: "priya.menon@gmail.com", trip: "Kerala, 4 nights", owner: "Naresh", when: "3 Dec" },
-    { name: "Arjun Rao",   phone: "919886044521", email: "arjun.rao@outlook.com", trip: "Bali honeymoon", owner: "Simran", when: "28 Nov" },
-    { name: "Meera Iyer",  phone: "919900077120", email: "meera@brighttravels.in", trip: "Greece, 8 nights", owner: "Ravi", when: "1 Dec" }
-  ];
+function digits(v){ return (v||"").replace(/\D/g,""); }
+function nightsBetween(a,b){ if(!a||!b) return null; var d=Math.round((new Date(b+"T00:00:00Z")-new Date(a+"T00:00:00Z"))/86400000); return d>=0?d:null; }
+function tripNights(){ if(S.dateMode==="exact") return nightsBetween(S.start,S.end); var n=parseInt(S.nights,10); return isNaN(n)?null:n; }
+function num(v){ var n=parseFloat(v); return isNaN(n)?null:n; }
+function monthLabel(){ if(!S.month) return null; var p=S.month.split("-"); var d=new Date(Date.UTC(+p[0],+p[1]-1,1)); return d.toLocaleString("en-GB",{month:"long",year:"numeric",timeZone:"UTC"}); }
+function dups(){
+  var p=digits(S.phone||S.phoneB), e=(S.email||S.emailB||"").trim().toLowerCase();
+  if(p.length<7 && !e) return [];
+  return EXISTING.filter(function(x){
+    var hp = p.length>=7 && (x.phone.indexOf(p.slice(-10))>=0 || p.indexOf(x.phone.slice(-10))>=0);
+    return hp || (e.length>3 && x.email.toLowerCase()===e);
+  });
+}
+function setSelect(sel, opts, ph){
+  sel.innerHTML="";
+  if(ph){ var o=el("option",null,ph); o.value=""; sel.appendChild(o); }
+  opts.forEach(function(v){ var o=el("option",null,v); o.value=v; sel.appendChild(o); });
+}
+function months(){
+  var out=[], d=new Date(); d.setDate(1);
+  for(var i=0;i<24;i++){ out.push({v:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"), l:d.toLocaleString("en-GB",{month:"long",year:"numeric"})}); d.setMonth(d.getMonth()+1); }
+  return out;
+}
+function paintPills(host, opts, on, pick){
+  host.innerHTML="";
+  opts.forEach(function(v){
+    var b=el("button","pill",v); b.type="button";
+    b.setAttribute("aria-pressed", on(v)?"true":"false");
+    b.addEventListener("click", function(){ pick(v); render(); });
+    host.appendChild(b);
+  });
+}
 
-  var SOURCES = ["Incoming call","Outgoing call","Email","WhatsApp","Website","Social media","Referral","Walk-in","Direct","Portal"];
-  var QUERY_TYPES = ["Package","Flight","Hotel","Visa","Transfer","Activity","Insurance","Forex","Other"];
-  var LEAD_TYPES = ["B2B", "B2C", "MICE", "Business travel", "Conference"];
-  function styleList(lead){
-    if(lead === "MICE" || lead === "Conference") return ["Meetings","Incentive","Conferences","Events"];
-    if(lead === "B2B") return ["Leisure","Honeymoon","Family","Adventure"];
-    if(lead === "Business travel") return ["Business","Leisure"];
-    return ["Leisure","Honeymoon","Family","Adventure","Wellness"];
-  }
-  var EXTRA = {
-    "MICE": { title:"MICE details", fields:[
-      ["Event / group name","text","e.g. Annual sales meet"],["Number of delegates","num","0"],["Budget per delegate","num","e.g. 45000"],
-      ["Venue type","sel",["Hotel banquet","Resort","Convention centre","Outdoor"]],["Meeting halls needed","num","0"],
-      ["Catering","sel",["Breakfast only","Half board","Full board","Gala dinner"]],["AV and stage setup","sel",["Basic","Full setup","Not needed"]]]},
-    "Conference": { title:"Conference details", fields:[
-      ["Conference name","text","e.g. Tech Summit 2027"],["Number of delegates","num","0"],["Days of sessions","num","0"],
-      ["Hall capacity needed","num","0"],["Speaker rooms","num","0"],["Registration desk support","sel",["Yes","No"]],
-      ["Translation / interpreters","sel",["Not needed","Needed"]],["Live streaming","sel",["No","Yes"]]]},
-    "Honeymoon": { title:"Honeymoon details", fields:[
-      ["Wedding date","date",""],["Room setup","sel",["Standard","Flower decoration","Candle-light dinner","Honeymoon suite"]],
-      ["Surprise request","text","e.g. cake on arrival"],["Transfers","sel",["Private","Shared is fine"]]]},
-    "Family": { title:"Family details", fields:[
-      ["Senior citizens","num","0"],["Connecting rooms","sel",["No","Yes"]],["Kid-friendly activities","sel",["Yes","No"]]]},
-    "Adventure": { title:"Adventure details", fields:[
-      ["Main activity","sel",["Trekking","Water sports","Safari","Skiing","Camping"]],
-      ["Fitness level","sel",["Easy","Moderate","Challenging"]],["Gear / permits","sel",["Not needed","Gear rental","Permits needed","Both"]]]},
-    "Business": { title:"Business trip details", fields:[
-      ["Meeting city / venue","text",""],["Preferred flight time","sel",["Morning","Afternoon","Evening"]],["Hotel near venue","sel",["Yes","No"]]]},
-    "Wellness": { title:"Wellness details", fields:[
-      ["Programme","sel",["Yoga","Ayurveda","Spa","Detox"]],["Diet preference","sel",["Vegetarian","Vegan","Jain","No restriction"]],
-      ["Health notes","text","Anything we should know"]]}
-  };
-  var CITY_FIELDS = [
-    ["Transfer in","sel",["Not included","Airport pick-up, private","Airport pick-up, SIC","Port pick-up, private","Hotel to hotel, private","Hotel to hotel, SIC","Ferry","Domestic flight","Train"]],
-    ["Hotel category","sel",["Select","3 star","4 star","5 star","Boutique / villa"]],
-    ["Hotel name","text","e.g. Mykonos Blu"],
-    ["Room type","sel",["Select","Single","Double","Twin sharing","Twin bed","Triple","Quad","Family room","Suite"]],
-    ["Meal plan","sel",["Select","Room only","Breakfast only (CP)","Half board (MAP)","Full board (AP)","All inclusive","Lunch only","Dinner only","Breakfast + lunch","Breakfast + dinner"]],
-    ["City tour","sel",["Not included","SIC","Private"]],
-    ["Sightseeing","sel",["Not included","SIC","Private"]],
-    ["Guide","sel",["Not included","Half day","Full day"]],
-    ["Sightseeing places / notes","text","e.g. Acropolis, Plaka walk"],
-    ["Departure transfer","sel",["Not included","Airport drop, private","Airport drop, SIC"]]
-  ];
+function render(){
+  paintPills($("typePills"), TYPES, function(v){return S.type===v;}, function(v){ S.type=v; var l=styleList(v); if(l.indexOf(S.style)<0) S.style=l[0]; });
+  var isB2C = S.type==="B2C";
+  $("b2cFields").hidden = !isB2C;
+  $("b2bWrap").hidden = isB2C;
+  $("custTitle").innerHTML = (isB2C?"Customer details":"Company / Travel agency details") + ' <span class="hint" id="custHint">' + (isB2C?"(direct customer)":"("+S.type+" lead)") + '</span>';
+  $("styleLabel").textContent = (S.type==="MICE"||S.type==="Conference") ? "Trip type" : "Travel style";
 
-  /* ---------- state ---------- */
-  var S = {
-    type: "B2C", style: "Leisure", queryType: "Package",
-    name: "", company: "", phone: "", whatsapp: "", email: "", city: "",
-    country: "", departure: "", cities: [],
-    dateMode: "exact", start: "", end: "", month: "", monthNights: "",
-    adults: 2, kids: 0, kidAges: [], infants: 0,
-    budgetPP: "", currency: "INR", budgetTotal: "",
-    dietary: "", medical: "", access: "",
-    transport: "Not decided", guide: "Not included", hotel: "Any", meal: "Any",
-    airline: "", flightNo: "", pnr: "", fromAp: "", toAp: "", depAt: "", note: "",
-    alt: "", alt2: "", contact: "", addr: "", area: "", pin: "", groupSize: "",
-    followTime: "", remark: "", extra: {}, travellers: [],
-    source: "", partner: "", priority: "",
-    owner: "", followUp: "", followAction: "Call the customer", message: ""
-  };
+  var sl = styleList(S.type);
+  if(sl.indexOf(S.style)<0) S.style=sl[0];
+  setSelect($("style"), sl, null); $("style").value=S.style;
 
-  var $ = function(id){ return document.getElementById(id); };
-  function el(tag, cls, text){ var n = document.createElement(tag); if(cls) n.className = cls; if(text != null) n.textContent = text; return n; }
+  $("startWrap").hidden = S.dateMode!=="exact";
+  $("endWrap").hidden = S.dateMode!=="exact";
+  $("monthWrap").hidden = S.dateMode!=="month";
+  $("monthToggle").textContent = S.dateMode==="exact" ? "Customer does not know the dates? Use a month" : "Use exact dates instead";
 
-  /* ---------- chips ---------- */
-  function chipRow(host, options, isOn, onPick, cls){
-    host.innerHTML = "";
-    options.forEach(function(opt){
-      var b = el("button", "chip" + (cls ? " " + cls : ""), opt);
-      b.type = "button";
-      b.setAttribute("aria-pressed", isOn(opt) ? "true" : "false");
-      b.addEventListener("click", function(){ onPick(opt); render(); });
-      host.appendChild(b);
-    });
-  }
+  var k = Math.max(0,Math.min(12,parseInt(S.kids,10)||0));
+  while(S.kidAges.length<k) S.kidAges.push("");
+  S.kidAges.length=k;
+  $("kidAgeWrap").hidden = k===0;
+  var kh=$("kidAges"); kh.innerHTML="";
+  S.kidAges.forEach(function(a,i){
+    var w=el("span",""); w.style.width="74px";
+    var inp=document.createElement("input"); inp.type="number"; inp.min="0"; inp.max="17"; inp.value=a; inp.placeholder="age";
+    inp.style.width="74px"; inp.style.height="32px";
+    inp.addEventListener("input", function(){ S.kidAges[i]=inp.value; paintPanel(); });
+    w.appendChild(inp); kh.appendChild(w);
+  });
 
-  /* ---------- selects ---------- */
-  function fillSelect(sel, options, placeholder){
-    sel.innerHTML = "";
-    if(placeholder){ var o = el("option", null, placeholder); o.value = ""; sel.appendChild(o); }
-    options.forEach(function(v){ var o = el("option", null, v); o.value = v; sel.appendChild(o); });
-  }
+  var tn=tripNights();
+  $("nightsOut").value = tn!==null ? tn+" nights" : "auto-calc";
 
-  function monthsAhead(n){
-    var out = [], d = new Date();
-    d.setDate(1);
-    for(var i = 0; i < n; i++){
-      var y = d.getFullYear(), m = d.getMonth();
-      out.push({ value: y + "-" + String(m + 1).padStart(2, "0"), label: d.toLocaleString("en-GB", { month: "long", year: "numeric" }) });
-      d.setMonth(m + 1);
-    }
-    return out;
-  }
+  // cities
+  var list=$("cityAdd");
+  list.innerHTML='<option value="">+ Choose city</option>';
+  (COUNTRIES[S.country]||[]).forEach(function(c){
+    if(S.cities.some(function(x){return x.name===c;})) return;
+    var o=el("option",null,c); o.value=c; list.appendChild(o);
+  });
+  var host=$("cityList"); host.innerHTML="";
+  S.cities.forEach(function(c,i){
+    var row=el("div","city");
+    var left=el("div","");
+    left.appendChild(el("div","cn",c.name));
+    var days = S.start ? ("Day "+(1+S.cities.slice(0,i).reduce(function(a,x){return a+x.nights;},0))+" to "+(1+S.cities.slice(0,i+1).reduce(function(a,x){return a+x.nights;},0))) : "City "+(i+1);
+    left.appendChild(el("div","cd",days));
+    row.appendChild(left);
 
-  /* ---------- helpers ---------- */
-  function digits(v){ return (v || "").replace(/\D/g, ""); }
-  function nightsBetween(a, b){
-    if(!a || !b) return null;
-    var d = Math.round((new Date(b + "T00:00:00Z") - new Date(a + "T00:00:00Z")) / 86400000);
-    return d >= 0 ? d : null;
-  }
-  function tripNights(){
-    if(S.dateMode === "exact") return nightsBetween(S.start, S.end);
-    var n = parseInt(S.monthNights, 10);
-    return isNaN(n) ? null : n;
-  }
-  function monthLabel(){
-    if(!S.month) return null;
-    var p = S.month.split("-");
-    var d = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, 1));
-    return d.toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
-  }
-  function num(v){ var n = parseFloat(v); return isNaN(n) ? null : n; }
+    var st=el("div","step");
+    var mi=el("button",null,"−"); mi.type="button"; mi.addEventListener("click",function(){ c.nights=Math.max(1,c.nights-1); render(); });
+    var vv=el("span","v",c.nights+"n");
+    var pl=el("button",null,"+"); pl.type="button"; pl.addEventListener("click",function(){ c.nights=Math.min(30,c.nights+1); render(); });
+    st.appendChild(mi); st.appendChild(vv); st.appendChild(pl); row.appendChild(st);
 
-  /* ---------- duplicate check ---------- */
-  function duplicates(){
-    var p = digits(S.phone), e = (S.email || "").trim().toLowerCase();
-    if(p.length < 7 && !e) return [];
-    var out = [];
-    EXISTING.forEach(function(x){
-      var hitPhone = p.length >= 7 && (x.phone.indexOf(p.slice(-10)) >= 0 || p.indexOf(x.phone.slice(-10)) >= 0);
-      var hitEmail = e.length > 3 && x.email.toLowerCase() === e;
-      if(hitPhone || hitEmail) out.push(x);
-    });
-    return out;
-  }
+    var det=el("button","mini","Details"); det.type="button"; det.setAttribute("aria-expanded", c._open?"true":"false");
+    det.addEventListener("click",function(){ c._open=!c._open; render(); });
+    row.appendChild(det);
 
-  /* ---------- record ---------- */
-  function record(){
-    var dups = duplicates();
-    return {
-      lead: {
-        type: S.type,
-        travel_style: S.style,
-        query_type: S.queryType,
-        customer: {
-          name: S.name || null,
-          company: S.company || null,
-          phone: S.phone || null,
-          whatsapp: S.whatsapp || null,
-          email: S.email || null,
-          city: S.city || null,
-          alternate: S.alt || null,
-          second_number: S.alt2 || null,
-          contact_person: S.contact || null,
-          address: { line: S.addr || null, area: S.area || null, pincode: S.pin || null }
-        },
-        source: {
-          channel: S.source || null,
-          partner: S.partner || null
-        },
-        trip: {
-          departure_city: S.departure || null,
-          country: S.country || null,
-          cities: S.cities.map(function(c){ return { city: c.name, nights: c.nights, detail: (c.f && Object.keys(c.f).length) ? c.f : null }; }),
-          dates: S.dateMode === "exact"
-            ? { mode: "exact", start: S.start || null, end: S.end || null, nights: nightsBetween(S.start, S.end) }
-            : { mode: "month", month: S.month || null, month_label: monthLabel(), nights: num(S.monthNights) },
-          transport: S.transport,
-          guide: S.guide,
-          hotel_category: S.hotel,
-          meal_plan: S.meal,
-          flight: S.transport === "Flights" ? { airline: S.airline || null, flight_no: S.flightNo || null, from: S.fromAp || null, to: S.toAp || null, departs: S.depAt || null, pnr: S.pnr || null } : null,
-          group_size: S.groupSize || null
-        },
-        party: {
-          adults: num(S.adults),
-          children: S.kidAges.map(function(a){ return { age: a }; }),
-          infants: num(S.infants)
-        },
-        budget: {
-          per_person: num(S.budgetPP),
-          currency: S.currency,
-          total: num(S.budgetTotal)
-        },
-        needs: {
-          dietary: S.dietary || null,
-          medical: S.medical || null,
-          accessibility: S.access || null
-        },
-        handover: {
-          owner: S.owner || null,
-          owner_open_leads: S.owner ? (TEAM.filter(function(t){ return t.name === S.owner; })[0] || {}).open : null,
-          priority: S.priority || null,
-          follow_up: S.followUp || null,
-          follow_time: S.followTime || null,
-          follow_action: S.followAction || null,
-          remark: S.remark || null,
-          message: S.message || null
-        },
-        duplicate_check: { checked: (digits(S.phone).length >= 7 || (S.email || "").length > 3), matches: dups.map(function(d){ return d.name; }) },
-        extra_details: Object.keys(S.extra || {}).length ? S.extra : null,
-        enquiry_note: S.note || null
-      }
-    };
-  }
+    var rm=el("button","rm","×"); rm.type="button"; rm.setAttribute("aria-label","Remove "+c.name);
+    rm.addEventListener("click",function(){ S.cities.splice(i,1); render(); });
+    row.appendChild(rm);
 
-  /* ---------- completeness ---------- */
-  function filled(){
-    var checks = [
-      !!S.name, !!(S.phone || S.email), !!S.city,
-      !!S.country, S.cities.length > 0, (tripNights() !== null), !!S.departure, !!S.queryType,
-      num(S.adults) !== null && num(S.adults) > 0, !!S.budgetPP, !!S.dietary || !!S.medical || !!S.access,
-      S.transport !== "Not decided", S.guide !== "Not included", !!S.hotel && S.hotel !== "Any",
-      !!S.source, !!S.priority, !!S.owner, !!S.followUp
-    ];
-    return checks.filter(Boolean).length;
-  }
-
-  function missing(){
-    var m = [];
-    if(!S.name) m.push("customer name");
-    if(!S.phone && !S.email) m.push("a phone or an email");
-    if(!S.country) m.push("destination");
-    if(tripNights() === null) m.push("dates or a month");
-    if(!num(S.adults)) m.push("how many are travelling");
-    if(!S.budgetPP) m.push("budget per person");
-    if(!S.source) m.push("where it came from");
-    if(!S.owner) m.push("who owns it");
-    if(!S.followUp) m.push("a follow-up date");
-    return m;
-  }
-
-  /* ---------- render ---------- */
-  function render(){
-    /* chips */
-    chipRow($("typeChips"), LEAD_TYPES, function(v){ return S.type === v; }, function(v){ S.type = v; var list = styleList(v); if(list.indexOf(S.style) < 0) S.style = list[0]; });
-    var styles = styleList(S.type);
-    if(styles.indexOf(S.style) < 0) S.style = styles[0];
-    chipRow($("styleChips"), styles, function(v){ return S.style === v; }, function(v){ S.style = v; });
-    chipRow($("dateModeChips"), ["Exact dates", "Month only"], function(v){ return (v === "Exact dates") === (S.dateMode === "exact"); }, function(v){ S.dateMode = (v === "Exact dates") ? "exact" : "month"; });
-    chipRow($("sourceChips"), SOURCES, function(v){ return S.source === v; }, function(v){ S.source = (S.source === v) ? "" : v; });
-    chipRow($("priorityChips"), ["Hot", "Warm", "Cold"], function(v){ return S.priority === v; }, function(v){ S.priority = (S.priority === v) ? "" : v; });
-
-    /* conditional fields */
-    $("companyField").hidden = S.type !== "B2B";
-    $("nameField").style.gridColumn = (S.type === "B2B") ? "" : "span 2";
-    $("exactDates").hidden = S.dateMode !== "exact";
-    $("monthDates").hidden = S.dateMode !== "month";
-    $("flightRow").hidden = S.transport !== "Flights";
-    $("messageRow").hidden = !S.owner;
-    $("partnerField").style.opacity = (S.source === "Referral" || S.source === "Portal" || S.source === "Social media") ? "1" : ".72";
-    $("partnerHint").textContent = (S.source === "Referral" || S.source === "Portal")
-      ? "This is the name that gets credited"
-      : "Fill this and the referral is credited, not lost as “direct”";
-
-    /* city chips for the chosen country */
-    var cities = COUNTRIES[S.country] || [];
-    var chipHost = $("cityChips");
-    chipHost.innerHTML = "";
-    if(!S.country){
-      chipHost.appendChild(el("div", "empty", "Pick a destination first"));
-    } else {
-      cities.forEach(function(c){
-        if(S.cities.some(function(x){ return x.name === c; })) return;
-        var b = el("button", "chip small ghost", "+ " + c);
-        b.type = "button";
-        b.addEventListener("click", function(){ S.cities.push({ name: c, nights: 2 }); render(); });
-        chipHost.appendChild(b);
-      });
-      if(S.cities.length && chipHost.children.length === 0) chipHost.appendChild(el("div", "empty", "All cities for this country added"));
-    }
-
-    /* city rows */
-    var rowsHost = $("cityRows");
-    rowsHost.innerHTML = "";
-    S.cities.forEach(function(c, i){
-      var row = el("div", "city");
-      var top = el("div", "city-top");
-      var left = el("div");
-      left.appendChild(el("div", "cname", c.name));
-      left.appendChild(el("div", "cmeta", "City " + (i + 1)));
-      top.appendChild(left);
-
-      var st = el("div", "stepper");
-      var minus = el("button", null, "−"); minus.type = "button";
-      minus.addEventListener("click", function(){ c.nights = Math.max(1, c.nights - 1); render(); });
-      var n = el("span", "n", c.nights + "n");
-      var plus = el("button", null, "+"); plus.type = "button";
-      plus.addEventListener("click", function(){ c.nights = Math.min(30, c.nights + 1); render(); });
-      st.appendChild(minus); st.appendChild(n); st.appendChild(plus);
-      top.appendChild(st);
-
-      var det = el("button", "mini", "Details");
-      det.type = "button";
-      det.setAttribute("aria-expanded", c._open ? "true" : "false");
-      det.addEventListener("click", function(){ c._open = !c._open; render(); });
-      top.appendChild(det);
-
-      var x = el("button", "x", "×"); x.type = "button"; x.setAttribute("aria-label", "Remove " + c.name);
-      x.addEventListener("click", function(){ S.cities.splice(i, 1); render(); });
-      top.appendChild(x);
-      row.appendChild(top);
-      rowsHost.appendChild(row);
-    });
-
-    var used = S.cities.reduce(function(a, c){ return a + c.nights; }, 0);
-    var t = tripNights();
-    var ct = $("cityTotal");
-    if(!S.cities.length){ ct.textContent = ""; ct.className = "fhint"; }
-    var nCities = S.cities.length === 1 ? " city" : " cities";
-    if(t === null){ ct.textContent = used + " nights across " + S.cities.length + nCities; ct.className = "fhint"; }
-    else if(used === t){ ct.textContent = used + " nights across " + S.cities.length + nCities + " · matches the trip"; ct.className = "fhint ok"; }
-    else { ct.textContent = used + " nights across " + S.cities.length + nCities + " · the trip is " + t + " nights, " + Math.abs(t - used) + " short"; ct.className = "fhint warn"; }
-
-    /* kid ages */
-    var k = Math.max(0, Math.min(12, parseInt(S.kids, 10) || 0));
-    while(S.kidAges.length < k) S.kidAges.push("");
-    S.kidAges.length = k;
-    $("kidAgesRow").hidden = k === 0;
-    var kh = $("kidAges");
-    kh.innerHTML = "";
-    S.kidAges.forEach(function(age, i){
-      var wrap = el("div", "field");
-      wrap.style.width = "88px";
-      var lab = el("label", null, "Child " + (i + 1));
-      var inp = document.createElement("input");
-      inp.type = "number"; inp.min = "0"; inp.max = "17"; inp.value = age; inp.placeholder = "age";
-      inp.style.height = "34px";
-      inp.addEventListener("input", function(){ S.kidAges[i] = inp.value; paintPanel(); });
-      wrap.appendChild(lab); wrap.appendChild(inp);
-      kh.appendChild(wrap);
-    });
-
-    /* nights readout */
-    var tn = tripNights();
-    $("nightsOut").value = (tn !== null) ? tn + " nights" : "—";
-
-    /* duplicate banner in the form */
-    var dupeSlot = $("dupeSlot");
-    dupeSlot.innerHTML = "";
-    var dups = duplicates();
-    if(dups.length){
-      var f = el("div", "flag dup");
-      f.innerHTML = "";
-      var b = el("b", null, "Already in your leads");
-      f.appendChild(b);
-      dups.forEach(function(d){
-        f.appendChild(el("div", null, d.name + " · " + d.trip + " · " + d.owner + " · " + d.when));
-      });
-      f.appendChild(el("div", null, "Same customer enquiring twice is how a lead book gets messy. Open the old lead or continue anyway."));
-      dupeSlot.appendChild(f);
-      dupeSlot.firstChild.style.color = "var(--red)";
-      dupeSlot.firstChild.style.background = "var(--red-soft)";
-      dupeSlot.firstChild.style.borderColor = "var(--red-line)";
-      dupeSlot.firstChild.style.marginTop = "12px";
-    }
-
-    renderExtra();
-    renderCitiesDetail();
-
-    paintPanel();
-    paintStatus();
-  }
-
-  function renderExtra(){
-    var keys = [];
-    if(EXTRA[S.type]) keys.push(S.type);
-    if(EXTRA[S.style] && S.style !== S.type) keys.push(S.style);
-    var host = $("extraFields");
-    var block = $("extraBlock");
-    host.innerHTML = "";
-    if(!keys.length){ block.hidden = true; return; }
-    block.hidden = false;
-    $("extraTitle").textContent = keys.map(function(k){ return EXTRA[k].title; }).join(" and ");
-    keys.forEach(function(k){
-      var cfg = EXTRA[k];
-      var row = el("div", "row three");
-      cfg.fields.forEach(function(f){
-        var wrap = el("div", "field");
-        var lab = el("label", null, f[0]);
-        wrap.appendChild(lab);
-        var input;
-        if(f[1] === "sel"){
-          input = document.createElement("select");
-          f[2].forEach(function(o){ var op = el("option", null, o); input.appendChild(op); });
-        } else {
-          input = document.createElement("input");
-          input.type = f[1] === "num" ? "number" : (f[1] === "date" ? "date" : "text");
-          input.placeholder = f[2] || "";
-        }
-        input.value = (S.extra[k] && S.extra[k][f[0]]) || "";
-        input.addEventListener("input", function(){ S.extra[k] = S.extra[k] || {}; S.extra[k][f[0]] = input.value; paintPanel(); });
-        input.addEventListener("change", function(){ S.extra[k] = S.extra[k] || {}; S.extra[k][f[0]] = input.value; paintPanel(); });
-        wrap.appendChild(input);
-        row.appendChild(wrap);
-      });
-      host.appendChild(row);
-    });
-  }
-
-  function renderCitiesDetail(){
-    var host = $("cityRows");
-    S.cities.forEach(function(c, i){
-      if(!c.f) c.f = {};
-      var row = host.children[i];
-      if(!row) return;
-      var open = !!c._open;
-      var btn = row.querySelector(".mini");
-      if(btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
-      var existing = row.querySelector(".city-detail");
-      if(existing) existing.remove();
-      if(!open) return;
-      var grid = el("div", "city-detail");
+    if(c._open){
+      var g=el("div","cdetail");
+      g.style.gridColumn="1 / -1";
       CITY_FIELDS.forEach(function(f){
-        if(f[0] === "Departure transfer" && i !== S.cities.length - 1) return;
-        var wrap = el("div", "field");
-        wrap.appendChild(el("label", null, f[0]));
-        var input;
-        if(f[1] === "sel"){
-          input = document.createElement("select");
-          f[2].forEach(function(o){ var op = el("option", null, o); input.appendChild(op); });
-          input.value = c.f[f[0]] || f[2][0];
+        if(f[0]==="Departure transfer" && i!==S.cities.length-1) return;
+        var lab=el("label","f"); lab.appendChild(el("span",null,f[0]));
+        var inp;
+        if(f[1]==="sel"){
+          inp=document.createElement("select");
+          f[2].forEach(function(o){ var op=el("option",null,o); inp.appendChild(op); });
+          inp.value=c.f[f[0]]||f[2][0];
         } else {
-          input = document.createElement("input");
-          input.type = "text"; input.placeholder = f[2] || "";
-          input.value = c.f[f[0]] || "";
+          inp=document.createElement("input"); inp.type="text"; inp.placeholder=f[2]||""; inp.value=c.f[f[0]]||"";
         }
-        input.addEventListener("change", function(){ c.f[f[0]] = input.value; paintPanel(); });
-        input.addEventListener("input", function(){ c.f[f[0]] = input.value; paintPanel(); });
-        wrap.appendChild(input);
-        grid.appendChild(wrap);
+        inp.addEventListener("change",function(){ c.f[f[0]]=inp.value; paintPanel(); });
+        inp.addEventListener("input",function(){ c.f[f[0]]=inp.value; paintPanel(); });
+        lab.appendChild(inp); g.appendChild(lab);
       });
-      row.appendChild(grid);
+      var wrap=el("div",""); wrap.style.gridColumn="1 / -1"; wrap.appendChild(g); row.appendChild(wrap);
+    }
+    host.appendChild(row);
+  });
+  $("cityEmpty").hidden = S.cities.length>0;
+  var used=S.cities.reduce(function(a,c){return a+c.nights;},0);
+  var ct=$("cityTotal");
+  if(!S.cities.length){ ct.textContent=""; }
+  else if(tn===null){ ct.textContent = used+" nights across "+(S.cities.length===1?"1 city":S.cities.length+" cities"); }
+  else if(used===tn){ ct.textContent = used+" nights across "+(S.cities.length===1?"1 city":S.cities.length+" cities")+" · matches the trip"; ct.className="note green"; }
+  else { ct.textContent = used+" nights across "+(S.cities.length===1?"1 city":S.cities.length+" cities")+" · the trip is "+tn+" nights"; ct.className="note"; }
+
+  // extra blocks
+  var keys=[]; if(EXTRA[S.type]) keys.push(S.type); if(EXTRA[S.style]&&S.style!==S.type) keys.push(S.style);
+  var ew=$("extraWrap"), ef=$("extraFields");
+  ef.innerHTML="";
+  if(!keys.length){ ew.hidden=true; }
+  else{
+    ew.hidden=false;
+    $("extraTitle").textContent = keys.map(function(k){return EXTRA[k].title;}).join(" and ");
+    keys.forEach(function(k){
+      var cfg=EXTRA[k], grid=el("div","grid three");
+      cfg.fields.forEach(function(f){
+        var lab=el("label","f"); lab.appendChild(el("span",null,f[0]));
+        var inp;
+        if(f[1]==="sel"){ inp=document.createElement("select"); f[2].forEach(function(o){ var op=el("option",null,o); inp.appendChild(op); }); }
+        else { inp=document.createElement("input"); inp.type=f[1]==="num"?"number":(f[1]==="date"?"date":"text"); inp.placeholder=f[2]||""; }
+        inp.value=(S.extra[k]&&S.extra[k][f[0]])||"";
+        inp.addEventListener("input",function(){ S.extra[k]=S.extra[k]||{}; S.extra[k][f[0]]=inp.value; paintPanel(); });
+        inp.addEventListener("change",function(){ S.extra[k]=S.extra[k]||{}; S.extra[k][f[0]]=inp.value; paintPanel(); });
+        lab.appendChild(inp); grid.appendChild(lab);
+      });
+      ef.appendChild(grid);
     });
   }
+  $("flightWrap").hidden = S.transport!=="Flights";
 
-  function paintStatus(){
-    var n = filled();
-    if(!S.name && !S.phone && !S.email && !S.country){
-      $("status").textContent = "Nothing typed yet";
-      $("status").className = "status";
-    } else if(n >= 18){
-      $("status").textContent = "Desk-ready. Save it or copy the record.";
-      $("status").className = "status ok";
-    } else {
-      $("status").textContent = n + " of 18 desk fields filled · " + missing().length + " still open";
-      $("status").className = "status";
-    }
-  }
+  // quick picks
+  var qp=$("quickPicks"); qp.innerHTML="";
+  TEAM.filter(function(t){return t.team==="Sales"||t.name==="Naresh";}).slice(0,4).forEach(function(t){
+    var b=el("button","qp",t.name); b.type="button";
+    b.setAttribute("aria-pressed", S.owner===t.name?"true":"false");
+    b.addEventListener("click",function(){ S.owner=t.name; $("owner").value=t.name; render(); });
+    qp.appendChild(b);
+  });
+  var best=TEAM.slice().sort(function(a,b){return a.open-b.open;})[0];
+  $("suggested").textContent = "Least loaded: "+best.name+" · "+best.open+" open leads";
 
-  function paintPanel(){
-    var n = filled();
-    $("meterN").textContent = n;
-    $("meterBar").style.width = Math.round((n / 18) * 100) + "%";
+  // duplicate line
+  var d=dups();
+  ["dupeB2C","dupeB2B"].forEach(function(id){
+    var n=$(id); n.className = d.length? "dupe on":"dupe";
+    n.textContent = d.length? "Already in your leads: "+d.map(function(x){return x.name+" · "+x.trip+" · "+x.owner+" · "+x.when;}).join("; ")+". Check before you save." : "";
+  });
 
-    var flags = $("flags");
-    flags.innerHTML = "";
-    var dups = duplicates();
-    if(dups.length){
-      var f = el("div", "flag dup");
-      f.appendChild(el("b", null, "Possible duplicate"));
-      f.appendChild(el("div", null, dups[0].name + " · " + dups[0].trip + " · " + dups[0].owner + ", " + dups[0].when));
-      flags.appendChild(f);
-    }
-    var m = missing();
-    if(m.length){
-      var g = el("div", "flag miss");
-      g.appendChild(el("b", null, "Still missing"));
-      g.appendChild(el("div", null, m.join(", ")));
-      flags.appendChild(g);
-    } else {
-      var ok = el("div", "flag good");
-      ok.appendChild(el("b", null, "Complete"));
-      ok.appendChild(el("div", null, "Every field the desk needs before a quote is here."));
-      flags.appendChild(ok);
-    }
+  paintPanel();
+}
 
-    $("json").innerHTML = highlight(JSON.stringify(record(), null, 2));
-  }
+function filledCount(){
+  var c=[!!S.name||!!S.company, !!(S.phone||S.email||S.phoneB||S.emailB), !!S.city||!!S.cityB, !!S.source||!!S.sourceB,
+   !!S.country, S.cities.length>0, tripNights()!==null, !!S.departure, !!S.queryType,
+   num(S.adults)!==null&&num(S.adults)>0, !!S.budgetPP, !!(S.dietary||S.medical||S.access),
+   S.transport!=="Not decided", S.guide!=="Not included", !!S.hotel&&S.hotel!=="Any",
+   !!S.priority, !!S.owner, !!S.followUp];
+  return c.filter(Boolean).length;
+}
+function missing(){
+  var m=[];
+  if(!S.name&&!S.company) m.push("customer name");
+  if(!S.phone&&!S.email&&!S.phoneB&&!S.emailB) m.push("a phone or an email");
+  if(!S.country) m.push("destination");
+  if(tripNights()===null) m.push("dates or a month");
+  if(!num(S.adults)) m.push("how many are travelling");
+  if(!S.budgetPP) m.push("budget per person");
+  if(!S.owner) m.push("who owns it");
+  if(!S.followUp) m.push("a follow-up date");
+  return m;
+}
+function record(){
+  var d=dups();
+  return {lead:{
+    type:S.type, travel_style:S.style, query_type:S.queryType,
+    customer:{name:S.name||null, company:S.company||null, contact_person:S.contact||null, phone:S.phone||S.phoneB||null,
+      alternate:S.alt||S.alt2||null, email:S.email||S.emailB||null, city:S.city||S.cityB||null,
+      address:{line:S.addr||null, area:S.area||null, pincode:S.pin||null}},
+    source:{channel:S.source||S.sourceB||null, partner:S.partner||null},
+    trip:{departure_city:S.departure||null, country:S.country||null, group_size:S.groupSize||null,
+      cities:S.cities.map(function(c){return {city:c.name, nights:c.nights, detail:(c.f&&Object.keys(c.f).length)?c.f:null};}),
+      dates:S.dateMode==="exact"?{mode:"exact",start:S.start||null,end:S.end||null,nights:nightsBetween(S.start,S.end)}
+        :{mode:"month",month:S.month||null,month_label:monthLabel(),nights:num(S.nights)},
+      transport:S.transport, guide:S.guide, hotel_category:S.hotel, meal_plan:S.meal,
+      flight:S.transport==="Flights"?{airline:S.airline||null,flight_no:S.flightNo||null,from:S.fromAp||null,to:S.toAp||null,departs:S.depAt||null,pnr:S.pnr||null}:null},
+    party:{adults:num(S.adults), children:S.kidAges.map(function(a){return {age:a};}), infants:num(S.infants)},
+    budget:{per_person:num(S.budgetPP), currency:S.currency, total:num(S.budgetTotal)},
+    needs:{dietary:S.dietary||null, medical:S.medical||null, accessibility:S.access||null},
+    travellers:S.travellers.filter(function(t){return Object.keys(t).some(function(k){return t[k];});}),
+    extra_details:Object.keys(S.extra).length?S.extra:null,
+    handover:{owner:S.owner||null, priority:S.priority||null, follow_up:S.followUp||null,
+      reminder:S.followAction==="No reminder"?null:{action:S.followAction,date:S.remDate||null,time:S.followTime||null,remark:S.remark||null},
+      message:S.message||null},
+    duplicate_check:{checked:(digits(S.phone||S.phoneB).length>=7||(S.email||S.emailB||"").length>3), matches:d.map(function(x){return x.name;})},
+    enquiry_note:S.note||null
+  }};
+}
+function paintPanel(){
+  var n=filledCount();
+  $("meterN").textContent=n; $("meterBar").style.width=Math.round(n/18*100)+"%";
+  $("fabCount").textContent=n+" of 18";
+  var f=$("flags"); f.innerHTML="";
+  var d=dups();
+  if(d.length){ var a=el("div","flag dup"); a.appendChild(el("b",null,"Possible duplicate")); a.appendChild(el("div",null,d[0].name+" · "+d[0].trip+" · "+d[0].owner+", "+d[0].when)); f.appendChild(a); }
+  var m=missing();
+  if(m.length){ var g=el("div","flag miss"); g.appendChild(el("b",null,"Still missing")); g.appendChild(el("div",null,m.join(", "))); f.appendChild(g); }
+  else { var ok=el("div","flag good"); ok.appendChild(el("b",null,"Complete")); ok.appendChild(el("div",null,"Every field the desk needs before a quote is here.")); f.appendChild(ok); }
+  $("json").textContent=JSON.stringify(record(),null,2);
+}
 
-  function highlight(str){
-    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;")
-      .replace(/("(?:[^"\\]|\\.)*")(\s*:)?/g, function(m, quoted, colon){
-        if(colon) return '<span class="k">' + quoted + '</span><span class="punc">' + colon + '</span>';
-        return '<span class="s">' + quoted + '</span>';
-      })
-      .replace(/\b(null)\b/g, '<span class="null">null</span>')
-      .replace(/(:\s*)(-?\d+(?:\.\d+)?)/g, function(m, a, b){ return a + '<span class="n">' + b + '</span>'; });
-  }
+function bindText(id,key){
+  var n=$(id); if(!n) return;
+  n.addEventListener("input",function(){ S[key]=n.value; if(key==="kids"){render();return;} paintPanel(); });
+  n.addEventListener("change",function(){ S[key]=n.value; render(); });
+}
+["name","phone","email","alt","city","partner","company","contact","emailB","phoneB","alt2","addr","area","cityB","pin",
+ "adults","kids","infants","start","end","departure","budgetPP","budgetTotal","airline","flightNo","pnr","fromAp","toAp","depAt",
+ "medical","access","note","followUp","message","remDate","followTime","remark","nights"].forEach(function(id){ bindText(id,id); });
+["source","sourceB","queryType","currency","transport","hotel","meal","guide","dietary","groupSize","owner","priority","followAction","month"].forEach(function(id){
+  var n=$(id); n.addEventListener("change",function(){ S[id]=n.value; render(); });
+});
+$("country").addEventListener("change",function(){ S.country=$("country").value; S.cities=[]; render(); });
+$("cityAdd").addEventListener("change",function(){ var v=$("cityAdd").value; if(v){ S.cities.push({name:v,nights:2,f:{},_open:true}); } render(); });
+$("monthToggle").addEventListener("click",function(e){ e.preventDefault(); S.dateMode = S.dateMode==="exact"?"month":"exact"; render(); });
 
-  /* ---------- wiring ---------- */
-  function bind(id, key, transform){
-    var node = $(id);
-    node.addEventListener("input", function(){
-      S[key] = transform ? transform(node.value) : node.value;
-      if(key === "kids" || key === "start" || key === "end") { render(); return; }
-      paintPanel(); paintStatus();
+$("addTraveller").addEventListener("click",function(){
+  S.travellers.push({type:"Adult",title:"",gender:"",first:"",middle:"",last:"",passport_name:""});
+  renderTravellers();
+});
+function renderTravellers(){
+  var host=$("travellerList"); host.innerHTML="";
+  S.travellers.forEach(function(t,i){
+    var box=el("div","trav"); box.style.marginTop="12px";
+    var head=el("div","trav-head");
+    var tt=el("div","t"); tt.appendChild(document.createTextNode("Traveller "+(i+1)));
+    if(i===0){ tt.appendChild(el("span","tag","Primary traveller")); }
+    head.appendChild(tt);
+    var acts=el("div",""); acts.style.display="flex"; acts.style.gap="8px";
+    var rm=el("button","mini","Remove"); rm.type="button";
+    rm.addEventListener("click",function(){ S.travellers.splice(i,1); renderTravellers(); paintPanel(); });
+    acts.appendChild(rm); head.appendChild(acts);
+    box.appendChild(head);
+    var body=el("div","trav-body");
+    [["type","sel",["Adult","Child","Infant"]],["title","text","Title"],["gender","sel",["Gender","Male","Female","Other"]],
+     ["first","text","First name"],["middle","text","Middle name"],["last","text","Last name"]].forEach(function(f){
+      var lab=el("label","f"); lab.appendChild(el("span",null,""));
+      var inp;
+      if(f[1]==="sel"){ inp=document.createElement("select"); f[2].forEach(function(o){var op=el("option",null,o); inp.appendChild(op);}); inp.value=t[f[0]]||f[2][0]; }
+      else { inp=document.createElement("input"); inp.type="text"; inp.placeholder=f[2]; inp.value=t[f[0]]||""; }
+      inp.addEventListener("input",function(){ t[f[0]]=inp.value; paintPanel(); });
+      inp.addEventListener("change",function(){ t[f[0]]=inp.value; paintPanel(); });
+      lab.appendChild(inp); body.appendChild(lab);
     });
-    node.addEventListener("change", function(){
-      S[key] = transform ? transform(node.value) : node.value;
-      render();
-    });
-  }
-
-  ["name","company","phone","whatsapp","email","city","departure","budgetPP","budgetTotal",
-   "medical","access","airline","flightNo","pnr","fromAp","toAp","depAt","note","partner","followUp","monthNights","adults","infants","kids",
-   "alt","alt2","contact","addr","area","pin","followTime","remark"].forEach(function(id){
-    bind(id, id);
+    var pl=el("label","f span3"); pl.appendChild(el("span",null,"Full name as per passport"));
+    var pin=document.createElement("input"); pin.type="text"; pin.placeholder="Full name as per passport"; pin.value=t.passport_name||"";
+    pin.addEventListener("input",function(){ t.passport_name=pin.value; paintPanel(); });
+    pl.appendChild(pin); body.appendChild(pl);
+    box.appendChild(body);
+    host.appendChild(box);
   });
+}
 
-  ["country","queryType","currency","transport","guide","hotel","meal","owner","followAction","month","start","end","dietary","groupSize"].forEach(function(id){
-    $(id).addEventListener("change", function(){
-      S[id] = $(id).value;
-      if(id === "country") S.cities = [];
-      if(id === "start" || id === "end"){ if(S.start && S.end && S.end < S.start) S.end = ""; }
-      render();
-    });
-  });
+$("fab").addEventListener("click",function(){ $("panel").classList.add("open"); $("fab").hidden=true; });
+$("panelClose").addEventListener("click",function(){ $("panel").classList.remove("open"); $("fab").hidden=false; });
+$("copyBtn").addEventListener("click",function(){
+  var text=JSON.stringify(record(),null,2), b=$("copyBtn");
+  function done(){ b.textContent="Copied"; b.classList.add("done"); setTimeout(function(){ b.textContent="Copy record"; b.classList.remove("done"); },1800); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,fb); } else fb();
+  function fb(){ var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.top="-1000px"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); done();}catch(e){ b.textContent="Select the record to copy"; } document.body.removeChild(ta); }
+});
+$("saveBtn").addEventListener("click",function(){
+  try{ localStorage.setItem("nama_lead_v3",JSON.stringify(S)); $("status").textContent="Saved in this browser"; }
+  catch(e){ $("status").textContent="This browser blocked saving"; }
+});
+$("sendBtn").addEventListener("click",function(){
+  $("panel").classList.add("open"); $("fab").hidden=true;
+  $("status").textContent="Prototype: nothing is sent to NAMA. The record is on the right.";
+});
 
-  /* save + copy */
-  $("saveBtn").addEventListener("click", function(){
-    try{
-      localStorage.setItem("nama_lead_proto_v1", JSON.stringify(S));
-      var t = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-      $("status").textContent = "Saved in this browser at " + t + ". Nothing was sent to NAMA.";
-      $("status").className = "status ok";
-    }catch(e){
-      $("status").textContent = "This browser blocked local saving. The record can still be copied.";
-      $("status").className = "status";
-    }
-  });
+setSelect($("source"),SOURCES,null); S.source="Select";
+setSelect($("sourceB"),SOURCES,null);
+setSelect($("queryType"),QUERY,null); $("queryType").value="Package";
+var msel=$("month"); msel.innerHTML='<option value="">Select a month</option>';
+months().forEach(function(m){ var o=el("option",null,m.l); o.value=m.v; msel.appendChild(o); });
+var csel=$("country"); csel.innerHTML='<option value="">Select destination</option>';
+Object.keys(COUNTRIES).forEach(function(c){ var o=el("option",null,c); o.value=c; csel.appendChild(o); });
+var osel=$("owner");
+TEAM.forEach(function(t){ var o=el("option",null,t.name+" · "+t.team+" · "+t.open+" open"); o.value=t.name; osel.appendChild(o); });
 
-  $("copyBtn").addEventListener("click", function(){
-    var text = JSON.stringify(record(), null, 2);
-    var btn = $("copyBtn");
-    function done(){
-      btn.textContent = "Copied";
-      btn.classList.add("done");
-      setTimeout(function(){ btn.textContent = "Copy record"; btn.classList.remove("done"); }, 1800);
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else { fallback(); }
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.top = "-1000px";
-      document.body.appendChild(ta); ta.select();
-      try{ document.execCommand("copy"); done(); }catch(e){ btn.textContent = "Select the record to copy"; }
-      document.body.removeChild(ta);
-    }
-  });
-
-  $("panelToggle").addEventListener("click", function(){
-    var min = document.body.classList.toggle("panel-min");
-    document.body.classList.toggle("panel-open", !min);
-    $("panelToggle").textContent = min ? "+" : "\u2013";
-    $("panelToggle").setAttribute("aria-label", min ? "Show the record panel" : "Minimise the record panel");
-    try{ localStorage.setItem("nama_lead_panel_min", min ? "1" : "0"); }catch(e){}
-  });
-  try{
-    if(localStorage.getItem("nama_lead_panel_min") === "1"){
-      document.body.classList.add("panel-min");
-      document.body.classList.remove("panel-open");
-      $("panelToggle").textContent = "+";
-    }
-  }catch(e){}
-
-  /* ---------- init ---------- */
-  var csel = $("country");
-  fillSelect(csel, Object.keys(COUNTRIES), "Select a country");
-  fillSelect($("queryType"), QUERY_TYPES, null);
-  $("queryType").value = "Package";
-  var osel = $("owner");
-  osel.innerHTML = "";
-  var keep = el("option", null, "Keep it with me"); keep.value = ""; osel.appendChild(keep);
-  TEAM.forEach(function(t){
-    var o = el("option", null, t.name + " · " + t.role + " · " + t.open + " open");
-    o.value = t.name;
-    osel.appendChild(o);
-  });
-
-  var msel = $("month");
-  msel.innerHTML = "";
-  var ph = el("option", null, "Select a month"); ph.value = ""; msel.appendChild(ph);
-  monthsAhead(24).forEach(function(m){ var o = el("option", null, m.label); o.value = m.value; msel.appendChild(o); });
-
-  /* restore a saved draft, if any */
-  try{
-    var saved = localStorage.getItem("nama_lead_proto_v1");
-    if(saved){
-      var parsed = JSON.parse(saved);
-      Object.keys(S).forEach(function(k){ if(parsed[k] !== undefined) S[k] = parsed[k]; });
-    }
-  }catch(e){}
-
-  /* push restored values into the inputs */
-  ["name","company","phone","whatsapp","email","city","departure","budgetPP","budgetTotal",
-   "medical","access","airline","pnr","note","partner","followUp","monthNights","adults","infants","kids",
-   "start","end","month","country","queryType","currency","transport","guide","hotel","meal","owner","followAction","dietary","groupSize",
-   "alt","alt2","contact","addr","area","pin","followTime","remark","flightNo","fromAp","toAp","depAt"]
-    .forEach(function(id){ if($(id) && S[id] !== undefined && S[id] !== null) $(id).value = S[id]; });
-
-  render();
+try{ var saved=localStorage.getItem("nama_lead_v3"); if(saved){ var p=JSON.parse(saved); Object.keys(S).forEach(function(k){ if(p[k]!==undefined) S[k]=p[k]; }); } }catch(e){}
+["name","phone","email","alt","city","partner","company","contact","emailB","phoneB","alt2","addr","area","cityB","pin",
+ "adults","kids","infants","start","end","departure","budgetPP","budgetTotal","airline","flightNo","pnr","fromAp","toAp","depAt",
+ "medical","access","note","followUp","message","remDate","followTime","remark","nights","source","sourceB","queryType","currency",
+ "transport","hotel","meal","guide","dietary","groupSize","owner","priority","followAction","month","country"].forEach(function(id){
+  if($(id)&&S[id]!==undefined&&S[id]!==null) $(id).value=S[id];
+});
+render(); renderTravellers(); paintPanel();
 })();
-</script>
-</body>
-</html>
+</script></body></html>

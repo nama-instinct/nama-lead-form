@@ -372,6 +372,7 @@ var S = {type:"B2C", style:"Leisure", queryType:"Package", name:"", phone:"", em
  owner:"", priority:"Warm", followUp:"", message:"", followAction:"No reminder", remDate:"", followTime:"", remark:""};
 
 function digits(v){ return (v||"").replace(/\D/g,""); }
+function srcv(){ var v=S.source||S.sourceB; return (v&&v!=="Select")?v:null; }
 function nightsBetween(a,b){ if(!a||!b) return null; var d=Math.round((new Date(b+"T00:00:00Z")-new Date(a+"T00:00:00Z"))/86400000); return d>=0?d:null; }
 function tripNights(){ if(S.dateMode==="exact") return nightsBetween(S.start,S.end); var n=parseInt(S.nights,10); return isNaN(n)?null:n; }
 function num(v){ var n=parseFloat(v); return isNaN(n)?null:n; }
@@ -544,7 +545,7 @@ function render(){
 }
 
 function filledCount(){
-  var c=[!!S.name||!!S.company, !!(S.phone||S.email||S.phoneB||S.emailB), !!S.city||!!S.cityB, !!S.source||!!S.sourceB,
+  var c=[!!S.name||!!S.company, !!(S.phone||S.email||S.phoneB||S.emailB), !!S.city||!!S.cityB, !!srcv(),
    !!S.country, S.cities.length>0, tripNights()!==null, !!S.departure, !!S.queryType,
    num(S.adults)!==null&&num(S.adults)>0, !!S.budgetPP, !!(S.dietary||S.medical||S.access),
    S.transport!=="Not decided", S.guide!=="Not included", !!S.hotel&&S.hotel!=="Any",
@@ -570,7 +571,7 @@ function record(){
     customer:{name:S.name||null, company:S.company||null, contact_person:S.contact||null, phone:S.phone||S.phoneB||null,
       alternate:S.alt||S.alt2||null, email:S.email||S.emailB||null, city:S.city||S.cityB||null,
       address:{line:S.addr||null, area:S.area||null, pincode:S.pin||null}},
-    source:{channel:S.source||S.sourceB||null, partner:S.partner||null},
+    source:{channel:srcv(), partner:S.partner||null},
     trip:{departure_city:S.departure||null, country:S.country||null, group_size:S.groupSize||null,
       cities:S.cities.map(function(c){return {city:c.name, nights:c.nights, detail:(c.f&&Object.keys(c.f).length)?c.f:null};}),
       dates:S.dateMode==="exact"?{mode:"exact",start:S.start||null,end:S.end||null,nights:nightsBetween(S.start,S.end)}

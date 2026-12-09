@@ -597,6 +597,11 @@ function paintPanel(){
   var f=$("flags"); f.innerHTML="";
   var d=dups();
   if(d.length){ var a=el("div","flag dup"); a.appendChild(el("b",null,"Possible duplicate")); a.appendChild(el("div",null,d[0].name+" · "+d[0].trip+" · "+d[0].owner+", "+d[0].when)); f.appendChild(a); }
+  else if(digits(S.phone||S.phoneB).length>=7 || (S.email||S.emailB||"").trim().length>3){
+    var ck=el("div","flag good"); ck.appendChild(el("b",null,"Duplicate check"));
+    ck.appendChild(el("div",null,"Checked against "+EXISTING.length+" leads in the book · no match"));
+    f.appendChild(ck);
+  }
   var m=missing();
   if(m.length){ var g=el("div","flag miss"); g.appendChild(el("b",null,"Still missing")); g.appendChild(el("div",null,m.join(", "))); f.appendChild(g); }
   else { var ok=el("div","flag good"); ok.appendChild(el("b",null,"Complete")); ok.appendChild(el("div",null,"Every field the desk needs before a quote is here.")); f.appendChild(ok); }

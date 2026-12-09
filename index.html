@@ -578,7 +578,7 @@ function record(){
         :{mode:"month",month:S.month||null,month_label:monthLabel(),nights:num(S.nights)},
       transport:S.transport, guide:S.guide, hotel_category:S.hotel, meal_plan:S.meal,
       flight:S.transport==="Flights"?{airline:S.airline||null,flight_no:S.flightNo||null,from:S.fromAp||null,to:S.toAp||null,departs:S.depAt||null,pnr:S.pnr||null}:null},
-    party:{adults:num(S.adults), children:S.kidAges.map(function(a){return {age:a};}), infants:num(S.infants)},
+    party:{adults:num(S.adults), children:S.kidAges.map(function(a){return {age:(a===""||a===null)?null:Number(a)};}), infants:num(S.infants)},
     budget:{per_person:num(S.budgetPP), currency:S.currency, total:num(S.budgetTotal)},
     needs:{dietary:S.dietary||null, medical:S.medical||null, accessibility:S.access||null},
     travellers:S.travellers.filter(function(t){return Object.keys(t).some(function(k){return t[k];});}),
@@ -616,7 +616,7 @@ function bindText(id,key){
 ["name","phone","email","alt","city","partner","company","contact","emailB","phoneB","alt2","addr","area","cityB","pin",
  "adults","kids","infants","start","end","departure","budgetPP","budgetTotal","airline","flightNo","pnr","fromAp","toAp","depAt",
  "medical","access","note","followUp","message","remDate","followTime","remark","nights"].forEach(function(id){ bindText(id,id); });
-["source","sourceB","queryType","currency","transport","hotel","meal","guide","dietary","groupSize","owner","priority","followAction","month"].forEach(function(id){
+["style","source","sourceB","queryType","currency","transport","hotel","meal","guide","dietary","groupSize","owner","priority","followAction","month"].forEach(function(id){
   var n=$(id); n.addEventListener("change",function(){ S[id]=n.value; render(); });
 });
 $("country").addEventListener("change",function(){ S.country=$("country").value; S.cities=[]; render(); });

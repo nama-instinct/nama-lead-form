@@ -20,7 +20,12 @@
     font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:1340px;margin:0 auto;padding:26px 22px 70px}
+  .wrap{max-width:1200px;margin:0 auto;padding:22px 20px 60px}
+  body.panel-open .wrap{margin-right:404px;max-width:1200px}
+  .cols{columns:2;column-gap:13px}
+  .block{break-inside:avoid;page-break-inside:avoid}
+  @media (max-width:900px){.cols{columns:1}}
+  @media (max-width:1180px){body.panel-open .wrap{margin-right:auto}}
 
   /* header */
   .top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:20px;flex-wrap:wrap}
@@ -38,7 +43,7 @@
   @media (max-width:1060px){ .grid{grid-template-columns:1fr} .panel{position:static !important} }
 
   /* blocks */
-  .block{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px 16px;margin-bottom:13px}
+  .block{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 15px 14px;margin-bottom:12px}
   .block-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
   .num{width:22px;height:22px;border-radius:6px;background:var(--green-soft);color:var(--green);border:1px solid var(--green-line);
        font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -92,7 +97,13 @@
   .empty{font-size:12.5px;color:var(--faint);padding:8px 0 2px}
 
   /* panel */
-  .panel{position:sticky;top:18px;background:#0f1720;border-radius:14px;color:#dbe4ee;overflow:hidden;border:1px solid #0b1118}
+  .panel{position:fixed;top:14px;right:14px;width:376px;max-height:calc(100vh - 28px);background:#0f1720;border-radius:12px;color:#dbe4ee;overflow:hidden;border:1px solid #0b1118;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(9,14,20,.28);z-index:40}
+  .panel-body{overflow:auto;flex:1 1 auto}
+  .icon-btn{width:24px;height:24px;border-radius:6px;border:1px solid #2b3946;background:#1a2531;color:#c8d5e2;cursor:pointer;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center}
+  body.panel-min .panel{max-height:none;width:auto;top:auto;bottom:14px}
+  body.panel-min .panel-body,body.panel-min .panel-foot{display:none}
+  body.panel-min .panel-head{border-bottom:none}
+  @media (max-width:1180px){.panel{position:static;width:auto;max-height:none;margin-top:12px}body.panel-min .panel{display:none}}
   .panel-head{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #1e2a36}
   .dot{width:7px;height:7px;border-radius:50%;background:#37d399;box-shadow:0 0 0 3px rgba(55,211,153,.16)}
   .panel-head h2{font-size:13.5px;margin:0;font-weight:650;letter-spacing:.01em;color:#fff}
@@ -102,7 +113,7 @@
   .meter-top b{color:#e8eef5;font-weight:600}
   .bar{height:5px;border-radius:99px;background:#1d2833;overflow:hidden}
   .bar > i{display:block;height:100%;background:#37d399;border-radius:99px;transition:width .25s ease}
-  .json-wrap{padding:12px 6px 6px 16px;max-height:318px;overflow:auto}
+  .json-wrap{padding:10px 6px 6px 14px;max-height:42vh;overflow:auto}
   pre{margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.55;color:#c8d5e2;white-space:pre;tab-size:2}
   .k{color:#7fb3ff}
   .s{color:#8fe0b0}
@@ -141,7 +152,7 @@
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
-<body>
+<body class="panel-open">
 <div class="wrap">
 
   <header class="top">
@@ -165,6 +176,7 @@
 
     <!-- ============ FORM ============ -->
     <main>
+      <div class="cols">
 
       <!-- 1 -->
       <section class="block">
@@ -215,12 +227,26 @@
           </div>
         </div>
 
+        <details class="more">
+          <summary>More contact and address <span class="new">+</span></summary>
+          <div class="row three" style="margin-top:9px">
+            <div class="field"><label for="alt">Alternate number</label><input id="alt" type="tel" placeholder="+91" autocomplete="off"></div>
+            <div class="field"><label for="alt2">Second number</label><input id="alt2" type="tel" placeholder="+91" autocomplete="off"></div>
+            <div class="field"><label for="contact">Contact person</label><input id="contact" type="text" placeholder="Person we deal with" autocomplete="off"></div>
+          </div>
+          <div class="row three">
+            <div class="field"><label for="addr">Address line</label><input id="addr" type="text" placeholder="Building, street" autocomplete="off"></div>
+            <div class="field"><label for="area">Area</label><input id="area" type="text" placeholder="Locality" autocomplete="off"></div>
+            <div class="field"><label for="pin">PIN code</label><input id="pin" type="text" placeholder="6 digits" autocomplete="off"></div>
+          </div>
+        </details>
+
         <div id="dupeSlot"></div>
       </section>
 
       <!-- 2 -->
       <section class="block">
-        <div class="block-head"><div class="num">2</div><h2>What the trip is</h2><div class="hint">Dates, or just the month</div></div>
+        <div class="block-head"><div class="num">2</div><h2>Trip and dates</h2><div class="hint">Dates, or just the month</div></div>
 
         <div class="row three">
           <div class="field">
@@ -279,9 +305,16 @@
 
       <!-- 3 -->
       <section class="block">
-        <div class="block-head"><div class="num">3</div><h2>Who is travelling</h2><div class="hint">Party, ages, money</div></div>
+        <div class="block-head"><div class="num">3</div><h2>Party and budget</h2><div class="hint">Party, ages, money</div></div>
 
         <div class="row three">
+          <div class="field">
+            <label for="groupSize">Group size</label>
+            <select id="groupSize">
+              <option value="">Not stated</option><option>Up to 10</option><option>11 to 25</option>
+              <option>26 to 50</option><option>51 to 100</option><option>101 to 250</option><option>250+</option>
+            </select>
+          </div>
           <div class="field">
             <label for="adults">Adults <span class="req">*</span></label>
             <input id="adults" type="number" min="0" max="500" value="2">
@@ -344,7 +377,7 @@
 
       <!-- 4 -->
       <section class="block">
-        <div class="block-head"><div class="num">4</div><h2>How they get there, and what they need</h2><div class="hint">The two lines that move a quote</div></div>
+        <div class="block-head"><div class="num">4</div><h2>Travel and stay</h2><div class="hint">The two lines that move a quote</div></div>
 
         <div class="row three">
           <div class="field">
@@ -369,14 +402,16 @@
           </div>
         </div>
 
-        <div class="row" id="flightRow" hidden>
-          <div class="field">
-            <label for="airline">Airline and flight number</label>
-            <input id="airline" type="text" placeholder="e.g. EK 505" autocomplete="off">
+        <div id="flightRow" hidden>
+          <div class="row three">
+            <div class="field"><label for="airline">Airline</label><input id="airline" type="text" placeholder="e.g. Emirates" autocomplete="off"></div>
+            <div class="field"><label for="flightNo">Flight number</label><input id="flightNo" type="text" placeholder="e.g. EK 505" autocomplete="off"></div>
+            <div class="field"><label for="pnr">PNR, if held</label><input id="pnr" type="text" placeholder="e.g. 8XK2LP" autocomplete="off"></div>
           </div>
-          <div class="field">
-            <label for="pnr">PNR, if tickets are already held</label>
-            <input id="pnr" type="text" placeholder="e.g. 8XK2LP" autocomplete="off">
+          <div class="row three">
+            <div class="field"><label for="fromAp">From airport</label><input id="fromAp" type="text" placeholder="e.g. BOM" autocomplete="off"></div>
+            <div class="field"><label for="toAp">To airport</label><input id="toAp" type="text" placeholder="e.g. ATH" autocomplete="off"></div>
+            <div class="field"><label for="depAt">Departure date and time</label><input id="depAt" type="text" placeholder="10 Mar, 02:15" autocomplete="off"></div>
           </div>
         </div>
 
@@ -393,6 +428,11 @@
             <input id="note" type="text" placeholder="Paste what the customer said" autocomplete="off">
           </div>
         </div>
+      </section>
+
+      <section class="block" id="extraBlock" hidden>
+        <div class="block-head"><div class="num">4b</div><h2 id="extraTitle">Extra details</h2><div class="hint">Opens by lead type and travel style</div></div>
+        <div id="extraFields"></div>
       </section>
 
       <!-- 5 -->
@@ -432,11 +472,22 @@
             <input id="followUp" type="date">
           </div>
           <div class="field">
-            <label for="followAction">Follow-up action <span class="new">+</span></label>
+            <label for="followTime">Time <span class="new">+</span></label>
+            <input id="followTime" type="time">
+          </div>
+          <div class="field">
+            <label for="followAction">Remind me to <span class="new">+</span></label>
             <select id="followAction">
-              <option>Call the customer</option><option>Send quotation</option>
-              <option>Collect documents</option><option>Payment follow-up</option><option>Check back with the supplier</option>
+              <option>No reminder</option><option>Call the client</option><option>Send quotation</option>
+              <option>Follow up</option><option>Schedule a meeting</option><option>Collect documents</option><option>Payment follow-up</option>
             </select>
+          </div>
+        </div>
+
+        <div class="row one">
+          <div class="field">
+            <label for="remark">Remark <span class="new">+</span></label>
+            <input id="remark" type="text" placeholder="What the reminder should say" autocomplete="off">
           </div>
         </div>
 
@@ -448,6 +499,7 @@
         </div>
       </section>
 
+      </div>
       <div class="actions">
         <button class="primary" type="button" id="saveBtn">Save lead</button>
         <span class="status" id="status">Nothing typed yet</span>
@@ -465,7 +517,9 @@
         <span class="dot"></span>
         <h2>What NAMA receives</h2>
         <span class="p-sub">live</span>
+        <button class="icon-btn" type="button" id="panelToggle" aria-label="Minimise the record panel" title="Minimise">–</button>
       </div>
+      <div class="panel-body">
 
       <div class="meter">
         <div class="meter-top"><span>Desk-ready</span><span><b id="meterN">0</b> of 18 fields</span></div>
@@ -475,6 +529,7 @@
       <div class="flags" id="flags"></div>
 
       <div class="json-wrap"><pre id="json"></pre></div>
+      </div>
 
       <div class="panel-foot">
         <div class="note">One structured record, ready for Add Lead. Nothing is sent.</div>
@@ -518,10 +573,13 @@
   };
 
   var TEAM = [
-    { name: "Naresh", open: 14, where: "Afghanistan, Central Asia" },
-    { name: "Simran", open: 6,  where: "Europe, honeymoons" },
-    { name: "Ravi", open: 9,   where: "MICE, corporate" },
-    { name: "Alina", open: 3,  where: "India, Sri Lanka" }
+    { name: "Ravi", role: "Ops", open: 9 },
+    { name: "Naresh", role: "Ops", open: 14 },
+    { name: "Tareque", role: "Sales", open: 7 },
+    { name: "Alina", role: "Sales", open: 3 },
+    { name: "Simran", role: "Sales", open: 6 },
+    { name: "Haniya", role: "Sales", open: 11 },
+    { name: "Puneet", role: "AGM", open: 5 }
   ];
 
   /* existing leads, so the duplicate check has something to check against */
@@ -533,7 +591,48 @@
 
   var SOURCES = ["Incoming call","Outgoing call","Email","WhatsApp","Website","Social media","Referral","Walk-in","Direct","Portal"];
   var QUERY_TYPES = ["Package","Flight","Hotel","Visa","Transfer","Activity","Insurance","Forex","Other"];
-  var STYLES = ["Leisure","Honeymoon","Family","Adventure","Business","Wellness"];
+  var LEAD_TYPES = ["B2B", "B2C", "MICE", "Business travel", "Conference"];
+  function styleList(lead){
+    if(lead === "MICE" || lead === "Conference") return ["Meetings","Incentive","Conferences","Events"];
+    if(lead === "B2B") return ["Leisure","Honeymoon","Family","Adventure"];
+    if(lead === "Business travel") return ["Business","Leisure"];
+    return ["Leisure","Honeymoon","Family","Adventure","Wellness"];
+  }
+  var EXTRA = {
+    "MICE": { title:"MICE details", fields:[
+      ["Event / group name","text","e.g. Annual sales meet"],["Number of delegates","num","0"],["Budget per delegate","num","e.g. 45000"],
+      ["Venue type","sel",["Hotel banquet","Resort","Convention centre","Outdoor"]],["Meeting halls needed","num","0"],
+      ["Catering","sel",["Breakfast only","Half board","Full board","Gala dinner"]],["AV and stage setup","sel",["Basic","Full setup","Not needed"]]]},
+    "Conference": { title:"Conference details", fields:[
+      ["Conference name","text","e.g. Tech Summit 2027"],["Number of delegates","num","0"],["Days of sessions","num","0"],
+      ["Hall capacity needed","num","0"],["Speaker rooms","num","0"],["Registration desk support","sel",["Yes","No"]],
+      ["Translation / interpreters","sel",["Not needed","Needed"]],["Live streaming","sel",["No","Yes"]]]},
+    "Honeymoon": { title:"Honeymoon details", fields:[
+      ["Wedding date","date",""],["Room setup","sel",["Standard","Flower decoration","Candle-light dinner","Honeymoon suite"]],
+      ["Surprise request","text","e.g. cake on arrival"],["Transfers","sel",["Private","Shared is fine"]]]},
+    "Family": { title:"Family details", fields:[
+      ["Senior citizens","num","0"],["Connecting rooms","sel",["No","Yes"]],["Kid-friendly activities","sel",["Yes","No"]]]},
+    "Adventure": { title:"Adventure details", fields:[
+      ["Main activity","sel",["Trekking","Water sports","Safari","Skiing","Camping"]],
+      ["Fitness level","sel",["Easy","Moderate","Challenging"]],["Gear / permits","sel",["Not needed","Gear rental","Permits needed","Both"]]]},
+    "Business": { title:"Business trip details", fields:[
+      ["Meeting city / venue","text",""],["Preferred flight time","sel",["Morning","Afternoon","Evening"]],["Hotel near venue","sel",["Yes","No"]]]},
+    "Wellness": { title:"Wellness details", fields:[
+      ["Programme","sel",["Yoga","Ayurveda","Spa","Detox"]],["Diet preference","sel",["Vegetarian","Vegan","Jain","No restriction"]],
+      ["Health notes","text","Anything we should know"]]}
+  };
+  var CITY_FIELDS = [
+    ["Transfer in","sel",["Not included","Airport pick-up, private","Airport pick-up, SIC","Port pick-up, private","Hotel to hotel, private","Hotel to hotel, SIC","Ferry","Domestic flight","Train"]],
+    ["Hotel category","sel",["Select","3 star","4 star","5 star","Boutique / villa"]],
+    ["Hotel name","text","e.g. Mykonos Blu"],
+    ["Room type","sel",["Select","Single","Double","Twin sharing","Twin bed","Triple","Quad","Family room","Suite"]],
+    ["Meal plan","sel",["Select","Room only","Breakfast only (CP)","Half board (MAP)","Full board (AP)","All inclusive","Lunch only","Dinner only","Breakfast + lunch","Breakfast + dinner"]],
+    ["City tour","sel",["Not included","SIC","Private"]],
+    ["Sightseeing","sel",["Not included","SIC","Private"]],
+    ["Guide","sel",["Not included","Half day","Full day"]],
+    ["Sightseeing places / notes","text","e.g. Acropolis, Plaka walk"],
+    ["Departure transfer","sel",["Not included","Airport drop, private","Airport drop, SIC"]]
+  ];
 
   /* ---------- state ---------- */
   var S = {
@@ -545,7 +644,9 @@
     budgetPP: "", currency: "INR", budgetTotal: "",
     dietary: "", medical: "", access: "",
     transport: "Not decided", guide: "Not included", hotel: "Any", meal: "Any",
-    airline: "", pnr: "", note: "",
+    airline: "", flightNo: "", pnr: "", fromAp: "", toAp: "", depAt: "", note: "",
+    alt: "", alt2: "", contact: "", addr: "", area: "", pin: "", groupSize: "",
+    followTime: "", remark: "", extra: {}, travellers: [],
     source: "", partner: "", priority: "",
     owner: "", followUp: "", followAction: "Call the customer", message: ""
   };
@@ -630,7 +731,11 @@
           phone: S.phone || null,
           whatsapp: S.whatsapp || null,
           email: S.email || null,
-          city: S.city || null
+          city: S.city || null,
+          alternate: S.alt || null,
+          second_number: S.alt2 || null,
+          contact_person: S.contact || null,
+          address: { line: S.addr || null, area: S.area || null, pincode: S.pin || null }
         },
         source: {
           channel: S.source || null,
@@ -639,7 +744,7 @@
         trip: {
           departure_city: S.departure || null,
           country: S.country || null,
-          cities: S.cities.map(function(c){ return { city: c.name, nights: c.nights }; }),
+          cities: S.cities.map(function(c){ return { city: c.name, nights: c.nights, detail: (c.f && Object.keys(c.f).length) ? c.f : null }; }),
           dates: S.dateMode === "exact"
             ? { mode: "exact", start: S.start || null, end: S.end || null, nights: nightsBetween(S.start, S.end) }
             : { mode: "month", month: S.month || null, month_label: monthLabel(), nights: num(S.monthNights) },
@@ -647,7 +752,8 @@
           guide: S.guide,
           hotel_category: S.hotel,
           meal_plan: S.meal,
-          flight: S.transport === "Flights" ? { airline: S.airline || null, pnr: S.pnr || null } : null
+          flight: S.transport === "Flights" ? { airline: S.airline || null, flight_no: S.flightNo || null, from: S.fromAp || null, to: S.toAp || null, departs: S.depAt || null, pnr: S.pnr || null } : null,
+          group_size: S.groupSize || null
         },
         party: {
           adults: num(S.adults),
@@ -669,10 +775,13 @@
           owner_open_leads: S.owner ? (TEAM.filter(function(t){ return t.name === S.owner; })[0] || {}).open : null,
           priority: S.priority || null,
           follow_up: S.followUp || null,
-          follow_action: S.followUp ? S.followAction : null,
+          follow_time: S.followTime || null,
+          follow_action: S.followAction || null,
+          remark: S.remark || null,
           message: S.message || null
         },
         duplicate_check: { checked: (digits(S.phone).length >= 7 || (S.email || "").length > 3), matches: dups.map(function(d){ return d.name; }) },
+        extra_details: Object.keys(S.extra || {}).length ? S.extra : null,
         enquiry_note: S.note || null
       }
     };
@@ -707,8 +816,10 @@
   /* ---------- render ---------- */
   function render(){
     /* chips */
-    chipRow($("typeChips"), ["B2C", "B2B"], function(v){ return S.type === v; }, function(v){ S.type = v; });
-    chipRow($("styleChips"), STYLES, function(v){ return S.style === v; }, function(v){ S.style = v; });
+    chipRow($("typeChips"), LEAD_TYPES, function(v){ return S.type === v; }, function(v){ S.type = v; var list = styleList(v); if(list.indexOf(S.style) < 0) S.style = list[0]; });
+    var styles = styleList(S.type);
+    if(styles.indexOf(S.style) < 0) S.style = styles[0];
+    chipRow($("styleChips"), styles, function(v){ return S.style === v; }, function(v){ S.style = v; });
     chipRow($("dateModeChips"), ["Exact dates", "Month only"], function(v){ return (v === "Exact dates") === (S.dateMode === "exact"); }, function(v){ S.dateMode = (v === "Exact dates") ? "exact" : "month"; });
     chipRow($("sourceChips"), SOURCES, function(v){ return S.source === v; }, function(v){ S.source = (S.source === v) ? "" : v; });
     chipRow($("priorityChips"), ["Hot", "Warm", "Cold"], function(v){ return S.priority === v; }, function(v){ S.priority = (S.priority === v) ? "" : v; });
@@ -747,10 +858,11 @@
     rowsHost.innerHTML = "";
     S.cities.forEach(function(c, i){
       var row = el("div", "city");
+      var top = el("div", "city-top");
       var left = el("div");
       left.appendChild(el("div", "cname", c.name));
       left.appendChild(el("div", "cmeta", "City " + (i + 1)));
-      row.appendChild(left);
+      top.appendChild(left);
 
       var st = el("div", "stepper");
       var minus = el("button", null, "−"); minus.type = "button";
@@ -759,11 +871,18 @@
       var plus = el("button", null, "+"); plus.type = "button";
       plus.addEventListener("click", function(){ c.nights = Math.min(30, c.nights + 1); render(); });
       st.appendChild(minus); st.appendChild(n); st.appendChild(plus);
-      row.appendChild(st);
+      top.appendChild(st);
+
+      var det = el("button", "mini", "Details");
+      det.type = "button";
+      det.setAttribute("aria-expanded", c._open ? "true" : "false");
+      det.addEventListener("click", function(){ c._open = !c._open; render(); });
+      top.appendChild(det);
 
       var x = el("button", "x", "×"); x.type = "button"; x.setAttribute("aria-label", "Remove " + c.name);
       x.addEventListener("click", function(){ S.cities.splice(i, 1); render(); });
-      row.appendChild(x);
+      top.appendChild(x);
+      row.appendChild(top);
       rowsHost.appendChild(row);
     });
 
@@ -819,8 +938,83 @@
       dupeSlot.firstChild.style.marginTop = "12px";
     }
 
+    renderExtra();
+    renderCitiesDetail();
+
     paintPanel();
     paintStatus();
+  }
+
+  function renderExtra(){
+    var keys = [];
+    if(EXTRA[S.type]) keys.push(S.type);
+    if(EXTRA[S.style] && S.style !== S.type) keys.push(S.style);
+    var host = $("extraFields");
+    var block = $("extraBlock");
+    host.innerHTML = "";
+    if(!keys.length){ block.hidden = true; return; }
+    block.hidden = false;
+    $("extraTitle").textContent = keys.map(function(k){ return EXTRA[k].title; }).join(" and ");
+    keys.forEach(function(k){
+      var cfg = EXTRA[k];
+      var row = el("div", "row three");
+      cfg.fields.forEach(function(f){
+        var wrap = el("div", "field");
+        var lab = el("label", null, f[0]);
+        wrap.appendChild(lab);
+        var input;
+        if(f[1] === "sel"){
+          input = document.createElement("select");
+          f[2].forEach(function(o){ var op = el("option", null, o); input.appendChild(op); });
+        } else {
+          input = document.createElement("input");
+          input.type = f[1] === "num" ? "number" : (f[1] === "date" ? "date" : "text");
+          input.placeholder = f[2] || "";
+        }
+        input.value = (S.extra[k] && S.extra[k][f[0]]) || "";
+        input.addEventListener("input", function(){ S.extra[k] = S.extra[k] || {}; S.extra[k][f[0]] = input.value; paintPanel(); });
+        input.addEventListener("change", function(){ S.extra[k] = S.extra[k] || {}; S.extra[k][f[0]] = input.value; paintPanel(); });
+        wrap.appendChild(input);
+        row.appendChild(wrap);
+      });
+      host.appendChild(row);
+    });
+  }
+
+  function renderCitiesDetail(){
+    var host = $("cityRows");
+    S.cities.forEach(function(c, i){
+      if(!c.f) c.f = {};
+      var row = host.children[i];
+      if(!row) return;
+      var open = !!c._open;
+      var btn = row.querySelector(".mini");
+      if(btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+      var existing = row.querySelector(".city-detail");
+      if(existing) existing.remove();
+      if(!open) return;
+      var grid = el("div", "city-detail");
+      CITY_FIELDS.forEach(function(f){
+        if(f[0] === "Departure transfer" && i !== S.cities.length - 1) return;
+        var wrap = el("div", "field");
+        wrap.appendChild(el("label", null, f[0]));
+        var input;
+        if(f[1] === "sel"){
+          input = document.createElement("select");
+          f[2].forEach(function(o){ var op = el("option", null, o); input.appendChild(op); });
+          input.value = c.f[f[0]] || f[2][0];
+        } else {
+          input = document.createElement("input");
+          input.type = "text"; input.placeholder = f[2] || "";
+          input.value = c.f[f[0]] || "";
+        }
+        input.addEventListener("change", function(){ c.f[f[0]] = input.value; paintPanel(); });
+        input.addEventListener("input", function(){ c.f[f[0]] = input.value; paintPanel(); });
+        wrap.appendChild(input);
+        grid.appendChild(wrap);
+      });
+      row.appendChild(grid);
+    });
   }
 
   function paintStatus(){
@@ -892,11 +1086,12 @@
   }
 
   ["name","company","phone","whatsapp","email","city","departure","budgetPP","budgetTotal",
-   "medical","access","airline","pnr","note","partner","followUp","monthNights","adults","infants","kids"].forEach(function(id){
+   "medical","access","airline","flightNo","pnr","fromAp","toAp","depAt","note","partner","followUp","monthNights","adults","infants","kids",
+   "alt","alt2","contact","addr","area","pin","followTime","remark"].forEach(function(id){
     bind(id, id);
   });
 
-  ["country","queryType","currency","transport","guide","hotel","meal","owner","followAction","month","start","end","dietary"].forEach(function(id){
+  ["country","queryType","currency","transport","guide","hotel","meal","owner","followAction","month","start","end","dietary","groupSize"].forEach(function(id){
     $(id).addEventListener("change", function(){
       S[id] = $(id).value;
       if(id === "country") S.cities = [];
@@ -938,6 +1133,21 @@
     }
   });
 
+  $("panelToggle").addEventListener("click", function(){
+    var min = document.body.classList.toggle("panel-min");
+    document.body.classList.toggle("panel-open", !min);
+    $("panelToggle").textContent = min ? "+" : "\u2013";
+    $("panelToggle").setAttribute("aria-label", min ? "Show the record panel" : "Minimise the record panel");
+    try{ localStorage.setItem("nama_lead_panel_min", min ? "1" : "0"); }catch(e){}
+  });
+  try{
+    if(localStorage.getItem("nama_lead_panel_min") === "1"){
+      document.body.classList.add("panel-min");
+      document.body.classList.remove("panel-open");
+      $("panelToggle").textContent = "+";
+    }
+  }catch(e){}
+
   /* ---------- init ---------- */
   var csel = $("country");
   fillSelect(csel, Object.keys(COUNTRIES), "Select a country");
@@ -947,7 +1157,7 @@
   osel.innerHTML = "";
   var keep = el("option", null, "Keep it with me"); keep.value = ""; osel.appendChild(keep);
   TEAM.forEach(function(t){
-    var o = el("option", null, t.name + " · " + t.open + " open");
+    var o = el("option", null, t.name + " · " + t.role + " · " + t.open + " open");
     o.value = t.name;
     osel.appendChild(o);
   });
@@ -969,7 +1179,8 @@
   /* push restored values into the inputs */
   ["name","company","phone","whatsapp","email","city","departure","budgetPP","budgetTotal",
    "medical","access","airline","pnr","note","partner","followUp","monthNights","adults","infants","kids",
-   "start","end","month","country","queryType","currency","transport","guide","hotel","meal","owner","followAction","dietary"]
+   "start","end","month","country","queryType","currency","transport","guide","hotel","meal","owner","followAction","dietary","groupSize",
+   "alt","alt2","contact","addr","area","pin","followTime","remark","flightNo","fromAp","toAp","depAt"]
     .forEach(function(id){ if($(id) && S[id] !== undefined && S[id] !== null) $(id).value = S[id]; });
 
   render();
